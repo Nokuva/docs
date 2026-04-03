@@ -1,0 +1,92 @@
+---
+title: Inspector Panel
+description: Control every detail of your design with the Inspector Panel — properties, styling, layout, and responsive settings in one place.
+---
+
+The Inspector Panel is the control center for every element on your canvas. Located on the right side of the editor, it dynamically adapts to show the most relevant properties for whatever you have selected.
+
+## Panel Overview
+
+The Inspector Panel is organized into collapsible sections that appear based on the selected element type. When nothing is selected, the Inspector shows canvas-level settings including background color, grid configuration, and artboard dimensions.
+
+Selecting a single element reveals its full property set. Selecting multiple elements shows only the properties they share, with mixed values displayed as a dash.
+
+## Properties Section
+
+The top section of the Inspector displays fundamental element properties:
+
+- **Name** — a human-readable label used in the layer hierarchy and code export
+- **Position** — X and Y coordinates relative to the parent container or artboard
+- **Size** — width and height values with support for fixed, percentage, and auto sizing
+- **Rotation** — angle in degrees with a visual rotation handle
+- **Opacity** — transparency level from 0 to 100 percent
+
+Toggle between absolute pixel values and relative percentage values using the unit switcher next to each field. Press <Kbd>Tab</Kbd> to move between input fields without lifting your hands from the keyboard.
+
+## Styling Controls
+
+The styling section gives you granular control over the visual appearance of any element.
+
+### Fill and Stroke
+
+Apply solid colors, linear gradients, radial gradients, or image fills to any element. The color picker supports hex, RGB, HSL, and theme token references. Strokes can be configured with custom width, dash patterns, and cap styles.
+
+### Typography
+
+When a text element is selected, the Inspector exposes the full typography panel:
+
+| Property | Options |
+|---|---|
+| **Font Family** | Any installed or imported font |
+| **Font Size** | Numeric value with unit selector |
+| **Font Weight** | Thin through Black (100–900) |
+| **Line Height** | Auto, numeric, or percentage |
+| **Letter Spacing** | Positive or negative pixel/em values |
+| **Text Align** | Left, center, right, justify |
+| **Text Transform** | None, uppercase, lowercase, capitalize |
+
+### Effects
+
+Add shadows, blurs, and blend modes from the effects section. Stack multiple effects on a single element and reorder them by dragging. Each effect has an independent visibility toggle so you can preview with or without specific effects applied.
+
+## Layout Controls
+
+The layout section transforms how child elements are arranged within a container.
+
+### Display Mode
+
+Switch between layout strategies using the display mode selector:
+
+- **Block** — standard document flow with stacking behavior
+- **Flex** — one-dimensional layout with direction, alignment, and distribution controls
+- **Grid** — two-dimensional layout with row and column template editors
+- **Absolute** — manual positioning relative to the parent container
+
+### Flex Settings
+
+When flex layout is active, the Inspector reveals direction controls (row or column), wrap behavior, alignment along both axes, and gap spacing. Each child element gains flex-specific properties including grow, shrink, and basis values.
+
+### Grid Settings
+
+Grid layout exposes a visual template editor where you can define rows and columns by clicking to add tracks and dragging to resize them. Set fractional, pixel, or auto track sizes. Configure gap spacing independently for rows and columns.
+
+## Responsive Settings
+
+The responsive section lets you define how an element behaves across different viewport sizes. Nokuva uses a breakpoint system aligned with common device categories:
+
+| Breakpoint | Width |
+|---|---|
+| **Mobile** | 0–639px |
+| **Tablet** | 640–1023px |
+| **Desktop** | 1024–1279px |
+| **Wide** | 1280px and above |
+
+Select a breakpoint from the toolbar to enter responsive editing mode. Any property change you make while a breakpoint is active applies only at that viewport size and above. A blue dot appears next to properties that have responsive overrides.
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>R</Kbd> to cycle through breakpoints quickly while keeping your focus on the Inspector.
+
+## Component Overrides
+
+When inspecting an instance of a reusable component, the Inspector shows which properties are overridable. Overridden values appear with a highlighted label. Right-click any overridden property and select **Reset to Default** to restore the value defined in the source component.
+
+To edit the source component directly, click the **Edit Source** button at the top of the Inspector. This opens the component in isolation mode where changes propagate to every instance in the project.

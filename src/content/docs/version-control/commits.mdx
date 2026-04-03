@@ -1,0 +1,71 @@
+---
+title: Commits
+description: Save meaningful snapshots of your design work with Nokuva's commit system — atomic changes, descriptive messages, and automatic saving.
+---
+
+Every change you make in Nokuva can be captured as a **commit** — a permanent snapshot of your project at a specific point in time. Commits form the backbone of Nokuva's version control system, giving you a detailed record of how your design evolved and the ability to return to any previous state.
+
+## What is a Commit?
+
+A commit is an immutable record of changes made to your project. Each commit captures the exact state of every canvas, component, theme token, and asset at the moment it was created. Once saved, a commit cannot be altered, ensuring a trustworthy history that your entire team can rely on.
+
+Every commit includes:
+
+- **A unique identifier** — a short hash used to reference the commit in history and collaboration
+- **A message** — a human-readable description of what changed and why
+- **A timestamp** — the exact date and time the commit was created
+- **An author** — the team member who made the commit
+- **A diff** — the precise set of additions, modifications, and deletions relative to the previous commit
+
+## Creating a Commit
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>S</Kbd> on Windows/Linux or <Kbd>⌘</Kbd> + <Kbd>Shift</Kbd> + <Kbd>S</Kbd> on macOS to open the commit dialog. You can also click the **Commit** button in the version control toolbar at the top of the editor.
+
+The commit dialog shows a summary of all pending changes since your last commit. Review the list of modified elements, then write a descriptive commit message and click **Commit** to save.
+
+## Writing Good Commit Messages
+
+A well-written commit message makes your project history useful rather than just present. Follow these conventions for messages that your future self and teammates will appreciate:
+
+- **Start with a concise summary** — describe the change in one line, ideally under 72 characters
+- **Use the imperative mood** — write "Add pricing card component" rather than "Added pricing card component"
+- **Reference the scope** — mention the page, component, or section affected when relevant
+- **Explain the reasoning** — if the change isn't obvious, add a brief note about why you made it
+
+**Strong commit messages:**
+
+- "Redesign onboarding hero section with new illustration layout"
+- "Update button component to support loading state variant"
+- "Fix alignment issue in mobile navigation drawer"
+
+**Weak commit messages:**
+
+- "Updates"
+- "Fixed stuff"
+- "WIP"
+
+## Atomic Commits
+
+Nokuva encourages **atomic commits** — each commit should represent a single, coherent change. Avoid bundling unrelated modifications into the same commit.
+
+For example, if you redesign a navigation bar and also update the color palette, those should be two separate commits. Atomic commits make it easier to understand history, isolate regressions, and cherry-pick individual changes when merging branches.
+
+The commit dialog highlights changes grouped by canvas and component, making it easy to stage only the relevant elements for each commit. Uncheck any changes you want to exclude from the current commit — they remain as pending changes for your next commit.
+
+## Auto-Save
+
+Nokuva continuously saves your work-in-progress to local storage as you edit. This auto-save mechanism runs every few seconds and protects you from data loss due to crashes, power outages, or accidental closures.
+
+<Chip color="primary">Important</Chip> Auto-save is **not** the same as committing. Auto-saved changes exist only on your local machine and are not visible to collaborators or tracked in version history. Think of auto-save as your safety net and commits as your deliberate checkpoints.
+
+When you reopen a project after an unexpected closure, Nokuva automatically restores your most recent auto-saved state. A notification appears confirming that unsaved changes have been recovered.
+
+## Viewing Commit Details
+
+Click any commit in the History panel to inspect its full details. The commit detail view shows:
+
+- The complete diff with visual before-and-after comparisons for each modified element
+- The full commit message and metadata
+- Links to the branch and any related commits
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>H</Kbd> to open the History panel and browse your commit timeline at any time.

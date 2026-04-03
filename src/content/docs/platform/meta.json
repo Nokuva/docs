@@ -1,0 +1,12 @@
+{
+  "title": "Platform",
+  "description": "Core platform concepts and fundamentals",
+  "pages": [
+    "index",
+    "getting-started",
+    "virtual-dom",
+    "components",
+    "theme-system",
+    "api-reference"
+  ]
+}

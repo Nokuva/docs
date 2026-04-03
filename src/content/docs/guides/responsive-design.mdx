@@ -1,0 +1,87 @@
+---
+title: Responsive Design
+description: Create layouts that adapt to all screen sizes
+---
+
+## Building Responsive Layouts
+
+Nokuva makes it easy to create designs that look great on any device. Every component automatically includes responsive controls, and the canvas lets you preview your design across different breakpoints.
+
+## Understanding Breakpoints
+
+Nokuva uses standard breakpoints that match modern design practices:
+
+- **Mobile**: 320px - 767px
+- **Tablet**: 768px - 1023px
+- **Desktop**: 1024px - 1439px
+- **Wide**: 1440px and above
+
+Switch between breakpoints using the device toolbar at the top of the canvas or press <Kbd>Shift</Kbd> + <Kbd>B</Kbd> to cycle through them quickly.
+
+## Mobile-First Approach
+
+Start your design with mobile screens in mind. Components you add will inherit mobile styles by default, and you can enhance them for larger screens.
+
+### Why Mobile-First?
+
+Mobile-first design ensures your content works on smaller screens first, then progressively enhances for larger displays. This approach typically results in cleaner, more focused designs.
+
+## Responsive Component Properties
+
+Select any component and look for the breakpoint indicator in the properties panel. Properties with a <Chip>responsive</Chip> badge can be customized per breakpoint.
+
+### Common Responsive Properties
+
+**Layout & Spacing**: Adjust padding, margins, and gaps for different screen sizes. A 48px gap might work on desktop but feel too spacious on mobile.
+
+**Typography**: Scale font sizes down on mobile devices. Headlines that are 64px on desktop might need to be 32px on mobile for readability.
+
+**Visibility**: Hide or show components based on screen size. Use the visibility toggle to create mobile-specific navigation menus or desktop-only sidebars.
+
+**Grid Columns**: Change grid column counts across breakpoints. A 3-column grid on desktop can become 1-column on mobile.
+
+## Working with Containers
+
+Container components automatically adapt their max-width based on breakpoints. You can override these defaults in the properties panel.
+
+Set percentage-based widths for flexible layouts that scale smoothly. Fixed widths work well for maintaining consistent column sizes on larger screens.
+
+## Flexbox for Responsive Layouts
+
+Flex containers are your best friend for responsive design. Use them to create layouts that automatically adjust to available space.
+
+### Direction Changes
+
+Switch flex direction from row to column on mobile. A horizontal navigation bar on desktop can become a vertical stack on mobile by changing the flex direction at the mobile breakpoint.
+
+### Wrapping Content
+
+Enable flex wrap to let items flow to new lines when space runs out. This works perfectly for card grids that need to adapt to different screen widths.
+
+## Testing Your Design
+
+Use the responsive preview to see your design at actual device sizes. Click the preview icon or press <Kbd>Cmd</Kbd> + <Kbd>P</Kbd> to enter preview mode.
+
+Drag the canvas edges to test how your design behaves at arbitrary widths between breakpoints. This helps catch edge cases where content might overflow or spacing feels off.
+
+## Common Patterns
+
+**Sidebar Layouts**: Show sidebars on desktop, hide them in a drawer menu on mobile. Use visibility controls to toggle the sidebar component, and add a mobile menu button.
+
+**Hero Sections**: Reduce hero height on mobile to avoid pushing content below the fold. Scale down large heading text and adjust vertical padding.
+
+**Image Sizing**: Use responsive images that scale proportionally. Set max-width to 100% and let height adjust automatically to maintain aspect ratio.
+
+**Navigation**: Horizontal navigation bars on desktop become hamburger menus on mobile. Hide the full navigation and show a menu button instead.
+
+## Performance Tips
+
+Smaller screens often mean slower connections. Consider loading smaller image assets on mobile breakpoints to improve performance.
+
+Use Nokuva's asset optimizer to automatically generate responsive image variants. The platform will serve the appropriate size based on the user's screen.
+
+## Exporting Responsive Code
+
+When you export your design, Nokuva generates responsive CSS with proper media queries. The exported code maintains all your breakpoint customizations and includes mobile-first styles.
+
+Review the generated code in the export panel before downloading. You can customize breakpoint values if your project uses different standards.

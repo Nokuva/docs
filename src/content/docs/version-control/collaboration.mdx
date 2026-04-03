@@ -1,0 +1,60 @@
+---
+title: Collaboration
+description: Work together in real time with live co-editing, presence indicators, permissions, and flexible sharing controls.
+---
+
+Nokuva is built for teams. Every project supports real-time collaboration out of the box, allowing multiple designers and developers to work on the same canvas simultaneously without conflicts or sync delays.
+
+## Real-Time Co-Editing
+
+When two or more people open the same project, Nokuva establishes a live connection between all participants. Every action — moving elements, changing colors, adding text, running AI generation — is broadcast to all collaborators in under 50 milliseconds.
+
+Co-editing works at the element level, meaning two people can work on different parts of the same artboard without interfering with each other. If two collaborators select the same element simultaneously, Nokuva grants edit priority to whoever selected it first and shows a lock indicator to the other participant until the element is deselected.
+
+## Presence Indicators
+
+Each collaborator is represented by a colored cursor on the canvas with their name or avatar attached. You can see exactly where your teammates are working, what they have selected, and whether they are actively editing or idle.
+
+The toolbar displays avatars for everyone currently in the project. Click an avatar to snap your viewport to their current position on the canvas, which is useful for following along during design reviews or pair-designing sessions.
+
+Presence states include:
+
+- **Active** — the collaborator is interacting with the canvas
+- **Viewing** — the collaborator has the project open but is not making changes
+- **Idle** — the collaborator's window is in the background or inactive for more than five minutes
+- **Offline** — the collaborator has disconnected, shown as a grayed-out avatar
+
+## Permissions and Roles
+
+Nokuva uses a role-based permission system to control what each collaborator can do within a project. Roles are assigned at the project level and can be changed at any time by the project owner.
+
+| Role | View | Edit | Manage Members | Delete Project |
+|---|---|---|---|---|
+| **Owner** | ✓ | ✓ | ✓ | ✓ |
+| **Editor** | ✓ | ✓ | — | — |
+| **Reviewer** | ✓ | Annotations only | — | — |
+| **Viewer** | ✓ | — | — | — |
+
+Reviewers have a special interaction model. They cannot modify design elements directly, but they can leave annotations, pin comments to specific elements, and use the markup tools to draw attention to areas that need revision.
+
+## Sharing Projects
+
+Share a project by clicking the **Share** button in the top-right toolbar or pressing <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>S</Kbd>. The sharing dialog offers several methods:
+
+**Invite by email** — enter one or more email addresses and assign a role. Each invitee receives a link to join the project. If they don't have a Nokuva account, they are prompted to create one.
+
+**Share link** — generate a URL that grants access at a specific permission level. You can create separate links for editor access and view-only access. Links can be revoked at any time from the sharing settings.
+
+**Team workspace** — if your organization uses Nokuva Teams, you can share a project with an entire team. All team members inherit the default role configured for that workspace, and individual overrides can be applied as needed.
+
+## Annotations and Feedback
+
+Collaborators with Reviewer or higher permissions can leave contextual feedback directly on the canvas. Press <Kbd>N</Kbd> to activate the annotation tool, then click anywhere on the canvas to drop a comment pin.
+
+Each annotation opens a threaded conversation where team members can reply, attach images, and resolve the discussion when the feedback has been addressed. Resolved annotations are hidden by default but can be shown again from the filter menu in the Annotations Panel.
+
+Annotations are tied to specific elements. If the target element moves or gets resized, the annotation pin follows it automatically.
+
+## Collaboration History
+
+Every collaborative session is logged in the project's activity feed, accessible from **Project → Activity**. The feed shows a chronological list of who joined, what changes were made, and when each collaborator was active. This provides full accountability and context for design decisions, even for team members who were not present during a session.

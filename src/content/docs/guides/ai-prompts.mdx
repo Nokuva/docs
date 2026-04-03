@@ -1,0 +1,145 @@
+---
+title: Writing Effective AI Prompts
+description: Best practices for AI-powered component generation
+---
+
+## Introduction
+
+Nokuva's AI understands natural language and can generate sophisticated components from your descriptions. The quality of your prompts directly impacts the quality of the generated output. This guide teaches you how to write prompts that consistently produce great results.
+
+## What Makes a Good Prompt
+
+Effective prompts are **specific**, **structured**, and **contextual**. Instead of vague requests, provide clear details about what you want to build.
+
+### Be Specific About Layout
+
+Tell the AI exactly what you're building:
+
+<Chip variant="success">Good</Chip> "Create a pricing section with three cards arranged horizontally. Each card should have a title, price, feature list, and CTA button."
+
+<Chip variant="danger">Bad</Chip> "Make a pricing page."
+
+### Include Visual Details
+
+Describe colors, spacing, and visual hierarchy:
+
+<Chip variant="success">Good</Chip> "Add a hero section with a dark gradient background, large white heading, smaller gray subtitle, and two buttons side by side."
+
+<Chip variant="danger">Bad</Chip> "Add a hero section."
+
+### Specify Interactions
+
+Mention hover states, animations, and user interactions:
+
+<Chip variant="success">Good</Chip> "Create a navigation menu that becomes sticky on scroll and highlights the active section."
+
+<Chip variant="danger">Bad</Chip> "Create a navigation menu."
+
+## Prompt Structure
+
+Follow this structure for complex components:
+
+### Component Type + Purpose
+
+Start with what you're building and why:
+
+"Create a testimonial carousel for displaying customer reviews on the homepage."
+
+### Layout Description
+
+Describe the structure and arrangement:
+
+"Arrange testimonials in a horizontal scrollable layout with three visible at a time. Include navigation arrows on desktop and swipe gestures on mobile."
+
+### Visual Styling
+
+Specify colors, typography, and spacing:
+
+"Use soft shadows, rounded corners, and a light background. Display customer avatars at 60px diameter with names in medium weight and quotes in italic."
+
+### Interactive Behavior
+
+Define how users interact with it:
+
+"Auto-advance every 5 seconds with a pause on hover. Show progress indicators as dots below the testimonials."
+
+## Examples of Effective Prompts
+
+### Landing Page Hero
+
+"Create a hero section with a two-column layout. Left side has a heading 'Build Beautiful Interfaces Faster', a subtitle about AI-powered design, and two CTAs. Right side shows a gradient mockup of the product interface. Add subtle floating animation to the mockup."
+
+### Dashboard Widget
+
+"Build a revenue chart widget with a white card background. Header shows 'Monthly Revenue' with a dropdown for time range. Display a line chart with grid lines and data points. Show percentage change as a green badge if positive, red if negative."
+
+### Feature Grid
+
+"Design a 3-column feature grid. Each feature has an icon in a colored circle, heading, short description, and 'Learn more' link. Icons use brand colors. Add subtle scale effect on hover and ensure grid collapses to single column on mobile."
+
+## Common Mistakes to Avoid
+
+### Being Too Vague
+
+Don't rely on the AI to guess your intent. "Make it look nice" or "Add some content" leave too much open to interpretation.
+
+### Overloading One Prompt
+
+Break complex pages into smaller components. Instead of "Build an entire landing page", create the hero, features, pricing, and footer separately.
+
+### Ignoring Responsive Behavior
+
+Always mention how components should adapt on mobile. "Stack cards vertically on mobile" or "Show hamburger menu on small screens."
+
+### Forgetting Accessibility
+
+Include accessibility requirements: "Ensure proper heading hierarchy" or "Add alt text to images."
+
+## Tips for Iteration
+
+### Start Simple, Then Refine
+
+Generate a basic version first, then refine with follow-up prompts:
+
+1. "Create a product card with image, title, price, and button"
+2. "Add a wishlist heart icon in the top right corner"
+3. "Include a sale badge when price is discounted"
+4. "Add smooth transitions on hover"
+
+### Reference Existing Components
+
+Use <Kbd>@mention</Kbd> syntax to reference components:
+
+"Create a blog card similar to @ProductCard but with author info and reading time."
+
+### Use Comparative Language
+
+Describe adjustments relative to what exists:
+
+"Make the heading larger and add more spacing below it."
+
+### Ask for Variants
+
+Request multiple options when unsure:
+
+"Create three button variants: primary with solid background, secondary with outline, and ghost with no border."
+
+## Working with Design Systems
+
+When building within a design system, reference your tokens and patterns:
+
+"Create a notification banner using primary-500 for info, error-500 for errors, and warning-500 for warnings. Apply standard border-radius-md and spacing-4 padding."
+
+## Context is Key
+
+The AI understands your project context. Mention where the component will be used:
+
+"Build a compact search bar for the top navigation. Should expand on focus and show recent searches."
+
+This helps the AI make appropriate sizing and styling decisions.
+
+## Experiment and Learn
+
+Each project teaches you what works best for your workflow. Save effective prompts as templates and refine your approach based on results. The AI learns your preferences over time, making subsequent generations more aligned with your style.
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>Enter</Kbd> to generate after writing your prompt, or use <Kbd>Tab</Kbd> to accept AI suggestions while typing.

@@ -1,0 +1,119 @@
+---
+title: Team Collaboration Workflow
+description: Best practices for collaborating with your team
+---
+
+
+
+Working with a team in Nokuva requires clear workflows and communication. This guide covers best practices for collaborating effectively on design and development projects.
+
+## Branch Strategy
+
+Create feature branches for all new work. Never commit directly to your main branch in production projects.
+
+### Naming Conventions
+
+Use descriptive branch names that indicate the type of work:
+
+- `feature/user-dashboard` for new features
+- `fix/navigation-overflow` for bug fixes
+- `design/homepage-refresh` for design updates
+- `experiment/ai-layout-variants` for exploratory work
+
+Keep branch names lowercase with hyphens separating words.
+
+### Branch Lifecycle
+
+Create a branch when starting new work using <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd> in the editor. Make frequent commits as you progress to avoid losing work.
+
+Delete branches after merging to keep your repository clean. Stale branches create confusion and clutter.
+
+## Commit Messages
+
+Write clear, descriptive commit messages that explain what changed and why. Your future self and teammates will thank you.
+
+Good commit messages:
+- "Update hero section spacing for mobile"
+- "Add loading states to product cards"
+- "Fix alignment issue in navigation menu"
+
+Poor commit messages:
+- "updates"
+- "fix"
+- "changes"
+
+## Code Review Process
+
+All changes should go through code review before merging to main. This catches issues early and shares knowledge across the team.
+
+### Requesting Reviews
+
+Open a pull request when your feature is ready. Include a description explaining:
+- What you built or changed
+- Why you made these decisions
+- Any areas where you want specific feedback
+- Screenshots or video for visual changes
+
+Tag relevant team members as reviewers. Use <Chip>needs-review</Chip> labels to make PRs easy to find.
+
+### Conducting Reviews
+
+Review code within 24 hours when possible. Fast feedback keeps momentum high.
+
+Look for:
+- Component reusability and consistency
+- Accessibility issues
+- Responsive behavior across breakpoints
+- Performance implications
+- Design system adherence
+
+Leave constructive comments. Instead of "this is wrong," try "have you considered using our ButtonGroup component here?"
+
+## Merge Strategies
+
+Use squash merging for feature branches. This keeps the main branch history clean and readable.
+
+Before merging:
+- Ensure all tests pass
+- Verify responsive behavior
+- Check accessibility with screen readers
+- Get required approvals (usually 1-2 reviewers)
+
+After merging, deploy to staging first. Test thoroughly before promoting to production.
+
+## Handling Conflicts
+
+Merge conflicts happen. Stay calm and communicate with your team.
+
+If you encounter conflicts:
+1. Pull the latest changes from main
+2. Review the conflicting sections carefully
+3. Ask the original author if you're unsure which changes to keep
+4. Test thoroughly after resolving
+5. Commit the resolution with a clear message
+
+Use the visual merge tool in Nokuva by clicking <Chip>Resolve</Chip> when conflicts appear.
+
+## Daily Workflow
+
+Start each day by pulling the latest changes from main. This keeps your local copy in sync and reduces conflicts later.
+
+Push your work at the end of each day, even if incomplete. Use draft pull requests to share progress without requesting formal review.
+
+## Communication
+
+Over-communicate when working remotely. Share context in commits, PRs, and team channels.
+
+Use async communication effectively:
+- Detailed PR descriptions reduce back-and-forth
+- Screen recordings explain complex changes better than text
+- Tag specific people when you need their input
+- Document decisions in your project wiki
+
+Schedule regular sync meetings for architectural decisions that benefit from real-time discussion.
+
+## Version Tagging
+
+Tag releases with semantic versions: `v1.2.3`. This makes it easy to track what's in production and roll back if needed.
+
+Create tags after merging to main and before deploying. Include release notes describing what changed.

@@ -1,0 +1,64 @@
+---
+title: Canvas
+description: Master Nokuva's infinite canvas — zoom, pan, grids, snapping, and artboard management.
+---
+
+The canvas is the spatial foundation of every Nokuva project. It provides an infinite, zoomable workspace where you arrange components, lay out pages, and explore design ideas without constraints.
+
+## Infinite Canvas
+
+Nokuva's canvas has no fixed edges. You can scroll in any direction indefinitely, giving you room to spread out complex projects across as much space as you need. Place artboards for individual screens, keep a scratchpad area off to the side, or lay out an entire user flow across the canvas.
+
+The canvas renders at native resolution regardless of zoom level, ensuring that text, icons, and borders stay crisp whether you're zoomed in to a single pixel or viewing your entire project from a distance.
+
+## Zoom and Pan
+
+Navigate the canvas with intuitive zoom and pan controls:
+
+- **Zoom in/out** — scroll the mouse wheel, or press <Kbd>Ctrl</Kbd> + <Kbd>=</Kbd> and <Kbd>Ctrl</Kbd> + <Kbd>-</Kbd>
+- **Zoom to fit** — press <Kbd>Ctrl</Kbd> + <Kbd>1</Kbd> to fit all content in the viewport
+- **Zoom to selection** — press <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd> to zoom into the currently selected element
+- **Pan** — hold <Kbd>Space</Kbd> and drag, or use a two-finger scroll gesture on a trackpad
+
+The zoom range spans from 1% to 25600%, giving you both macro-level project overviews and sub-pixel precision when fine-tuning details. The current zoom level is displayed in the bottom-left corner of the editor and can be clicked to enter an exact percentage.
+
+## Grid System
+
+Nokuva provides two types of grids to help you maintain alignment and spacing consistency:
+
+**Dot Grid** — a subtle pattern of evenly spaced dots that provides visual reference points without cluttering the canvas. Ideal for freeform layout work.
+
+**Line Grid** — a traditional grid of horizontal and vertical lines at configurable intervals. Best suited for strict grid-based layouts and pixel-perfect alignment.
+
+Toggle the grid on or off with <Kbd>Ctrl</Kbd> + <Kbd>'</Kbd>. Grid spacing, color, and opacity are configurable in **Settings → Canvas → Grid**.
+
+## Snapping
+
+Snapping helps you place elements with precision by automatically aligning them to nearby edges, centers, and spacing guides. Nokuva supports several snap targets:
+
+- **Edge snapping** — elements snap to the edges of adjacent elements and artboard boundaries
+- **Center snapping** — elements snap to the horizontal and vertical center of their container
+- **Spacing snapping** — when you move an element between two others, guides appear showing equal spacing
+- **Grid snapping** — elements snap to the nearest grid intersection when the grid is active
+
+Smart guides appear as colored lines on the canvas whenever a snap point is detected. You can toggle snapping on or off with <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>;</Kbd> or fine-tune which snap behaviors are active in the snap settings menu.
+
+## Artboards
+
+Artboards are fixed-size frames within the infinite canvas that represent individual screens or viewports. Each artboard acts as a self-contained design surface with its own dimensions and background color.
+
+To create an artboard, press <Kbd>A</Kbd> to activate the artboard tool and drag on the canvas. You can also select from preset device sizes:
+
+| Preset | Dimensions |
+|---|---|
+| **iPhone 15 Pro** | 393 × 852 |
+| **iPad Pro 12.9"** | 1024 × 1366 |
+| **Desktop HD** | 1920 × 1080 |
+| **Desktop 4K** | 3840 × 2160 |
+| **Custom** | Any width × height |
+
+Artboards can be renamed by double-clicking their title label. Arrange multiple artboards to represent a user flow, responsive breakpoints, or different states of the same screen. When exporting, each artboard becomes a separate page or component depending on your export configuration.
+
+## Canvas Performance
+
+Nokuva uses a GPU-accelerated rendering engine that keeps the canvas smooth even with thousands of elements. Only the elements visible in the current viewport are fully rendered — off-screen content is deferred until you scroll to it. If you notice any slowdowns on very large projects, try collapsing deeply nested groups in the Layers panel to reduce the render tree complexity.

@@ -1,0 +1,59 @@
+---
+title: Version Control Overview
+description: Understand how Nokuva's Git-inspired version control system tracks, manages, and safeguards every design change.
+---
+
+Design work has always been fragile. A single misclick, an accidental deletion, or an overwritten file can erase hours of progress. Nokuva eliminates that risk with a built-in version control system modeled after the workflows developers have relied on for decades.
+
+## Why Version Control for Design?
+
+Traditional design tools treat files as flat documents. You save, you overwrite, and the previous state is gone. Undo history disappears when you close the application. Collaboration means duplicating files with names like `homepage-v3-final-FINAL.nkv`.
+
+Nokuva's version control system gives you a complete, navigable history of every change ever made to your project. You can branch off to explore ideas without risk, roll back to any previous state in seconds, and merge work from multiple collaborators without overwriting each other's contributions.
+
+## The Git-Inspired Model
+
+Nokuva's version control is inspired by Git, the industry-standard system used by millions of software engineers. The core concepts map directly:
+
+| Git Concept | Nokuva Equivalent | Purpose |
+|---|---|---|
+| **Repository** | Project | The top-level container for all versioned content |
+| **Branch** | Branch | An independent line of design changes |
+| **Commit** | Commit | A named snapshot of the project at a point in time |
+| **Merge** | Merge | Combining changes from one branch into another |
+| **Diff** | Visual Diff | A side-by-side comparison of what changed between two states |
+
+You do not need to know Git to use Nokuva's version control. The interface is entirely visual, with no command line required. But if you are familiar with Git, you will feel right at home.
+
+## How It Works
+
+Every Nokuva project starts on a **main** branch. As you work, Nokuva continuously tracks changes to every element on the canvas — position, size, color, text content, hierarchy, and more.
+
+When you reach a meaningful milestone, you create a **commit** to save a snapshot of the entire project state. Commits are lightweight and fast, capturing only the differences since the last commit rather than duplicating the entire project.
+
+To experiment with a new direction, create a **branch**. Branches are isolated workspaces where you can make sweeping changes without affecting the main line of work. If the experiment succeeds, merge the branch back into main. If it doesn't, simply delete the branch and nothing is lost.
+
+## Automatic Change Tracking
+
+Nokuva tracks changes at a granular level. Every property modification, layer reorder, component creation, and deletion is recorded as part of the working state. You do not need to remember to save — Nokuva's auto-save keeps your working directory up to date continuously.
+
+The change tracker distinguishes between different types of modifications:
+
+- **Structural changes** — adding, removing, or reparenting elements in the layer hierarchy
+- **Style changes** — modifying colors, typography, spacing, shadows, and other visual properties
+- **Content changes** — editing text, swapping images, or updating component props
+- **Layout changes** — adjusting positioning, alignment, flex/grid settings, and responsive overrides
+
+This granularity powers the visual diff system, which can highlight exactly what changed between any two commits down to individual property values.
+
+## Getting Started
+
+The version control panel is accessible from the left toolbar by clicking the branch icon or pressing <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>B</Kbd>. From there you can view your commit history, create and switch branches, and initiate merges.
+
+Continue to the following pages to learn each concept in depth:
+
+- **Branches** — create isolated workspaces for parallel design exploration
+- **Commits** — save meaningful snapshots of your project state
+- **Collaboration** — work with your team in real time with conflict-free merging
+- **History & Timeline** — navigate and restore any previous version of your design
+- **Merge Conflicts** — understand and resolve competing changes visually

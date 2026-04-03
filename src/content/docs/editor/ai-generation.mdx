@@ -1,0 +1,60 @@
+---
+title: AI Generation
+description: Use natural language to generate production-ready UI with Nokuva's AI generation engine.
+---
+
+Nokuva's AI generation engine transforms plain language descriptions into fully structured, styled, and responsive UI. Whether you need a single button or an entire dashboard layout, the AI pipeline understands design intent and produces results that match your active theme and component library.
+
+## Opening the AI Command Bar
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> on Windows/Linux or <Kbd>⌘</Kbd> + <Kbd>K</Kbd> on macOS to open the AI command bar. The command bar appears as an overlay at the top of the canvas, ready to accept your prompt. You can also click the sparkle icon in the left toolbar to open it.
+
+The command bar supports multi-line input — press <Kbd>Shift</Kbd> + <Kbd>Enter</Kbd> to add a new line without submitting your prompt.
+
+## Generation Modes
+
+Nokuva offers three distinct generation modes, each designed for a different scope of work. Select the mode from the dropdown at the left side of the command bar before submitting your prompt.
+
+### Component Mode
+
+Generates a single, self-contained UI element such as a button, card, input field, or navigation item. Component mode is ideal for building up your design piece by piece. The generated component is automatically added to your project's component library as a reusable element.
+
+### Section Mode
+
+Generates a group of related components arranged in a meaningful layout. Use section mode for things like a hero banner with headline and call-to-action, a feature grid with icon cards, or a testimonial carousel. The AI determines the appropriate container, spacing, and alignment based on your description.
+
+### Page Mode
+
+Scaffolds an entire screen from a single prompt. Page mode analyzes your description and produces a full-page layout with header, content sections, and footer. This is the fastest way to go from idea to a complete design. You can break the generated page into individual components afterward for fine-tuning.
+
+## Writing Effective Prompts
+
+The quality of your output depends heavily on the clarity and specificity of your prompt. Follow these guidelines to get the best results from the AI engine.
+
+**Be specific about structure.** Instead of "make a card," try "a horizontal card with a thumbnail image on the left, a title and two-line description on the right, and a subtle border with rounded corners."
+
+**Mention interactive states.** If you need hover effects, disabled states, or loading indicators, include them in your prompt. The AI can generate multi-state components when you describe the expected behavior.
+
+**Reference your theme.** Use terms like "primary color," "accent background," or "heading font" to signal that the AI should pull values from your active theme tokens rather than inventing arbitrary styles.
+
+**Specify responsive behavior.** Include phrases like "stacks vertically on mobile" or "two columns on tablet, three on desktop" to guide the AI's responsive layout decisions.
+
+## Refining Generated Output
+
+After the AI produces a result, you are not locked in. Every generated element is fully editable in the canvas. Select any part of the output and use the Inspector Panel to adjust properties, swap colors, or change typography.
+
+You can also **re-prompt** a selected element. Right-click any generated component and choose **Refine with AI** from the context menu. This opens a scoped prompt where your instructions apply only to the selected element, preserving everything else on the canvas.
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to undo any generation you're not satisfied with. Nokuva treats AI-generated output the same as manual edits in the undo history, so you can step back through multiple generations without losing your work.
+
+## Generation Limits and Performance
+
+<Chip color="warning">Plan Dependent</Chip> The number of AI generations available per month depends on your subscription plan. Free accounts receive 50 generations per month, Pro accounts receive 2,000, and Enterprise plans include unlimited generations.
+
+Each generation typically completes in two to five seconds depending on complexity. Page mode generations may take slightly longer due to the larger scope of output. A progress indicator in the command bar shows real-time status while the AI is working.
+
+## Using Reference Images
+
+In addition to text prompts, you can drag and drop an image into the command bar to provide visual context. The AI analyzes the reference image for layout structure, color palette, and component patterns, then generates Nokuva-native elements that match the visual intent while respecting your active theme.
+
+Supported reference formats include PNG, JPG, WebP, and screenshots copied to your clipboard. Press <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd> directly into the command bar to paste a clipboard image as a reference.

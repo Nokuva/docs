@@ -1,0 +1,93 @@
+---
+title: "Virtual DOM"
+description: "How Nokuva's Virtual DOM powers real-time rendering and updates"
+---
+
+The Virtual DOM is the foundation of Nokuva's rendering architecture. It enables instant undo/redo, real-time collaboration, efficient canvas updates, and predictable code generation by representing your design as an immutable data tree rather than mutable visual objects.
+
+## What is the Virtual DOM?
+
+The Virtual DOM is a lightweight, in-memory representation of your design as a tree of nodes. Each node describes an element on the canvas — a button, a text field, a layout container — along with all its properties like position, size, color, typography, and interactive states.
+
+When you edit a design, you don't directly modify pixels on screen. Instead, you create a new version of the Virtual DOM with your changes applied. Nokuva then compares the old and new trees, calculates the minimal set of visual updates required, and applies only those changes to the canvas.
+
+This approach is inspired by web frameworks like React, but optimized for the unique constraints of design tools where documents contain thousands of elements and interactive edits happen many times per second.
+
+## Tree Structure
+
+Every Nokuva project is represented as a Virtual DOM tree with a predictable structure:
+
+The **root node** represents the entire project and contains metadata like theme configuration, canvas dimensions, and project settings.
+
+**Frame nodes** sit directly below the root and represent individual artboards or screens in your design. Each frame has its own coordinate system and can be exported independently.
+
+**Container nodes** group related elements together and define layout behavior using flexbox, grid, or absolute positioning. Containers can nest arbitrarily deep to create complex hierarchies.
+
+**Element nodes** are the leaves of the tree — buttons, text, images, icons, and other visual primitives that render actual content on the canvas.
+
+Every node has a unique identifier, a type, a set of properties, and an ordered list of children. Properties are immutable key-value pairs. To change a property, you create a new node with the updated value rather than mutating the existing node.
+
+## Reconciliation Algorithm
+
+When you make an edit, Nokuva creates a new Virtual DOM tree and passes both the old and new trees to the reconciler. The reconciler walks both trees simultaneously, comparing nodes at each level to identify what changed.
+
+**Identity check** — if two nodes have the same ID, the reconciler assumes they represent the same element and proceeds to compare their properties. If the IDs differ, the reconciler treats the old node as deleted and the new node as inserted.
+
+**Property diff** — for nodes with matching IDs, the reconciler compares properties field by field. Only properties that changed are marked for update. Unchanged properties are ignored.
+
+**Children diff** — the reconciler compares the children arrays of both nodes. It uses a keyed diffing algorithm that matches children by ID rather than position, making reordering operations efficient even in large lists.
+
+The output of reconciliation is a minimal patch list describing exactly which elements to insert, update, move, or delete on the canvas. This patch list is then handed to the renderer for execution.
+
+Because the algorithm only processes changed subtrees, reconciliation typically completes in under a millisecond even for projects with thousands of elements. Most edits touch only one or two nodes, so the vast majority of the tree is skipped entirely.
+
+## Real-Time Collaboration
+
+The Virtual DOM enables real-time collaboration by syncing tree deltas between clients instead of full document state. When you make a change, your client computes a delta describing the mutation and sends it to the server. The server broadcasts the delta to all other collaborators, who apply it to their local Virtual DOM copy.
+
+Conflicts are resolved using operational transformation. When two clients edit the same node simultaneously, the server transforms both operations relative to each other so they can be applied in any order and produce the same final state. This ensures eventual consistency without requiring locks or blocking edits.
+
+Your local edits appear instantly on your canvas because they apply to your local tree immediately. Remote edits from collaborators arrive within milliseconds and integrate seamlessly with your work in progress. The Virtual DOM's immutability guarantees that local and remote changes never corrupt the tree structure.
+
+## Efficient Canvas Rendering
+
+The canvas renderer subscribes to patches from the reconciler and applies them to the visual scene graph. When a patch indicates a property changed, the renderer updates only that property on the corresponding visual object. Position changes trigger a redraw of the element's bounding box. Style changes like color or typography update the element's cached rendering.
+
+The renderer uses a dirty rectangle system to minimize redraw work. When elements change, only the screen regions they occupy are marked dirty and repainted. Unchanged regions use cached pixel data from the previous frame.
+
+This selective rendering is what makes Nokuva feel instantaneous even with hundreds of components on screen. Dragging an element only redraws that element's bounding box and any translucent elements it overlaps. The rest of the canvas remains untouched.
+
+## Version Control Integration
+
+The Virtual DOM's tree structure maps naturally to version control concepts. Each design state is a commit — a snapshot of the tree at a specific point in time. Changes between states are diffs — the minimal set of mutations needed to transform one tree into another.
+
+When you press <Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd> to undo, Nokuva loads the previous tree snapshot and reconciles it against the current tree. The reconciler generates a patch describing the undo operation, and the renderer applies it to the canvas. Redo works identically but walks forward through history instead of backward.
+
+Tree snapshots use structural sharing to minimize memory overhead. Unchanged subtrees are shared between snapshots, so storing 100 undo states might only require 5% more memory than the current state because 95% of nodes are unchanged between consecutive edits.
+
+## Code Generation Pipeline
+
+The code generator traverses the Virtual DOM tree and emits source code in your target framework syntax. Each node type has a corresponding code template that defines how it translates to JSX, Vue templates, or HTML.
+
+A button node with properties `{ variant: "solid", color: "primary", label: "Get Started" }` maps to `<Button variant="solid" color="primary">Get Started</Button>` in JSX. The generator preserves the tree hierarchy, so nested elements become nested components in the output.
+
+Because the Virtual DOM already structures your design as a component tree with props and variants, the translation to code is mechanical and predictable. What you see on the canvas corresponds one-to-one with the code you export.
+
+## Performance Optimizations
+
+Nokuva's Virtual DOM includes several optimizations tailored for design tool workloads:
+
+**Batched updates** — rapid edits like dragging or typing are batched together and reconciled once per animation frame rather than on every input event. This prevents reconciliation from becoming a bottleneck during continuous interactions.
+
+**Memoization** — node hashing allows the reconciler to skip entire subtrees that haven't changed. If a subtree's hash matches between old and new trees, its children are guaranteed to be identical and don't need comparison.
+
+**Lazy evaluation** — nodes that reference components are only expanded into their full tree structure when they need to render. This keeps the in-memory tree size proportional to what's visible on screen rather than the total component count.
+
+## Next Steps
+
+The Virtual DOM underpins every aspect of the Nokuva platform. To see it in action:
+
+- Build reusable UI with the [Component Library](/docs/platform/components)
+- Apply global styling with the [Theme System](/docs/platform/theme-system)
+- Automate design workflows with the [API Reference](/docs/platform/api-reference)
+- Master canvas editing in the [Editor](/docs/editor) section

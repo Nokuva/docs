@@ -1,0 +1,213 @@
+---
+title: "API Reference"
+description: "Complete REST API documentation"
+---
+
+The Nokuva API gives you programmatic access to your projects, components, assets, and design tokens. Use it to automate workflows, integrate Nokuva into your CI/CD pipeline, or build custom tools on top of the platform.
+
+## Base URL and Versioning
+
+All API requests are made to a single base URL:
+
+```text
+https://api.nokuva.com/v1
+```
+
+The API version is embedded in the URL path. The current stable version is **v1**. When breaking changes are introduced, they ship under a new version prefix such as `/v2`, and the previous version continues to operate for at least 12 months after deprecation.
+
+<Chip color="primary">Current</Chip> Version 1 is the active, stable release of the Nokuva API.
+
+## Authentication
+
+Every request to the Nokuva API must be authenticated using either API keys or OAuth 2.0 tokens.
+
+### API Keys
+
+API keys are best suited for server-to-server integrations, scripts, and automated workflows. Generate a key from **Account Settings → API Keys** in the Nokuva dashboard. Your key is displayed only once at creation — store it securely in an environment variable or secrets manager.
+
+Include your API key in the `Authorization` header using the Bearer scheme:
+
+```text
+Authorization: Bearer nkv_live_your_api_key_here
+```
+
+Rotate your API keys every 90 days to minimize security risks. Nokuva supports multiple active keys simultaneously for seamless rotation.
+
+### OAuth 2.0
+
+For applications that access Nokuva on behalf of users — such as third-party plugins or IDE extensions — use the OAuth 2.0 authorization code flow. Register an OAuth application in **Account Settings → Developer → OAuth Apps** to receive a Client ID and Client Secret.
+
+Access tokens expire after one hour. Use the refresh token to obtain a new access token without requiring the user to re-authorize. Refresh tokens are valid for 30 days of inactivity.
+
+### Permission Scopes
+
+Scopes control what an API key or OAuth token is allowed to do. Request only the scopes your integration needs:
+
+| Scope | Access Level |
+|---|---|
+| **projects:read** | View project metadata, components, and assets |
+| **projects:write** | Create, update, and delete projects |
+| **components:read** | Read component definitions and instances |
+| **components:write** | Create and modify components |
+| **assets:read** | Download images, fonts, and other assets |
+| **assets:write** | Upload and manage project assets |
+| **theme:read** | Read theme tokens and configuration |
+| **theme:write** | Modify theme tokens and create variants |
+
+## Request Format
+
+The API accepts and returns JSON exclusively. Include these headers with every request:
+
+| Header | Value | Required |
+|---|---|---|
+| **Authorization** | `Bearer <your-api-key>` | Yes |
+| **Content-Type** | `application/json` | For POST, PUT, PATCH |
+| **Accept** | `application/json` | Recommended |
+
+Request bodies for POST, PUT, and PATCH methods must be valid JSON. GET and DELETE methods use URL query strings for parameters.
+
+## Rate Limits
+
+Rate limits are enforced per API key and vary by plan:
+
+| Plan | Requests per Minute | Requests per Day |
+|---|---|---|
+| **Free** | 60 | 1,000 |
+| **Pro** | 300 | 50,000 |
+| **Enterprise** | 1,000 | Unlimited |
+
+Rate limit status appears in response headers on every request:
+
+- **X-RateLimit-Limit** — maximum requests allowed in the current window
+- **X-RateLimit-Remaining** — requests remaining before limit resets
+- **X-RateLimit-Reset** — Unix timestamp when the window resets
+
+When you exceed the limit, the API responds with HTTP status `429 Too Many Requests` and a `retry_after` field indicating how many seconds to wait.
+
+## Projects Endpoints
+
+Projects are the top-level resource in Nokuva. Every component, asset, and version history belongs to a project.
+
+### List Projects
+
+`GET /projects`
+
+Returns all projects accessible to the authenticated user. Supports filtering by `status` (active, archived), `team_id`, and full-text `search` across names and descriptions.
+
+### Get Project
+
+`GET /projects/:id`
+
+Returns full details of a single project, including its current branch, last commit timestamp, collaborator count, and theme configuration summary.
+
+### Create Project
+
+`POST /projects`
+
+Creates a new project in your workspace. Required fields:
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `name` | string | Yes | Project display name (1–128 characters) |
+| `description` | string | No | Brief description of the project's purpose |
+| `framework` | string | No | Target framework: `react`, `vue`, `svelte`, or `html` |
+| `team_id` | string | No | Assign to a team workspace |
+
+The response includes the newly created project with its generated `id` and default `main` branch.
+
+### Update Project
+
+`PATCH /projects/:id`
+
+Updates project metadata. Only fields included in the request body are modified. Supports updating `name`, `description`, `framework`, and `status`.
+
+### Delete Project
+
+`DELETE /projects/:id`
+
+Permanently deletes a project and all associated data. This action cannot be undone. Returns `204 No Content` on success.
+
+## Components Endpoints
+
+Components are reusable design elements within a project.
+
+### List Components
+
+`GET /projects/:project_id/components`
+
+Returns all components in a project. Supports filtering by `category` (buttons, cards, forms) and `search` by component name.
+
+### Get Component
+
+`GET /projects/:project_id/components/:id`
+
+Returns the full component definition including its layer tree, variant configurations, prop definitions, and theme token bindings.
+
+### Create Component
+
+`POST /projects/:project_id/components`
+
+Registers a new component in the project library. Required fields include `name` and `layers` object describing the component's structure.
+
+### Update Component
+
+`PATCH /projects/:project_id/components/:id`
+
+Updates a component definition. Changes propagate to all instances across the project. The response includes an `affected_instances` count.
+
+### Delete Component
+
+`DELETE /projects/:project_id/components/:id`
+
+Removes a component from the library. Existing instances on the canvas are converted to detached groups, preserving their appearance but breaking the source link.
+
+## Assets Endpoints
+
+Assets are binary files — images, icons, fonts, and media — uploaded to a project.
+
+### List Assets
+
+`GET /projects/:project_id/assets`
+
+Returns all assets in a project with metadata. Supports filtering by `type` (image, icon, font, video), `tag`, and file size ranges using `min_size` and `max_size` parameters.
+
+### Get Asset
+
+`GET /projects/:project_id/assets/:id`
+
+Returns asset metadata including dimensions, file size, format, upload date, and a time-limited download URL valid for 60 minutes.
+
+### Upload Asset
+
+`POST /projects/:project_id/assets`
+
+Uploads a new asset to the project. This endpoint accepts `multipart/form-data` with a `file` field (max 50 MB). Supported formats include PNG, JPG, WebP, GIF, SVG, MP4, WOFF2, and TTF.
+
+### Delete Asset
+
+`DELETE /projects/:project_id/assets/:id`
+
+Removes an asset from the project. Canvas elements referencing the deleted asset display a missing asset placeholder. Returns `204 No Content` on success.
+
+## Error Responses
+
+All endpoints return errors in a consistent format with an HTTP status code, machine-readable `code`, and human-readable `message`:
+
+| Status | Code | Description |
+|---|---|---|
+| **400** | `invalid_request` | Malformed request body or missing required fields |
+| **401** | `unauthorized` | Missing or invalid authentication credentials |
+| **403** | `forbidden` | Valid credentials but insufficient permissions |
+| **404** | `not_found` | The requested resource does not exist |
+| **422** | `validation_error` | Request body failed validation rules |
+| **429** | `rate_limited` | Too many requests — retry after indicated duration |
+| **500** | `internal_error` | An unexpected server error occurred |
+
+## Pagination
+
+Collection endpoints return paginated results. Control pagination with query parameters:
+
+- **limit** — items per page, between 1 and 100, defaulting to 25
+- **cursor** — opaque string pointing to the next page of results
+
+The `meta` field in paginated responses includes `next_cursor` and `has_more` to help you iterate through the full collection. Continue making requests with the returned cursor until `has_more` is `false`.

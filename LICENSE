@@ -1,0 +1,317 @@
+LegionEdge AI Inc. — Source-Available Restricted Use License
+Version 1.0, April 2026
+
+Copyright (c) 2026 LegionEdge AI Inc. All rights reserved.
+
+TERMS AND CONDITIONS
+
+1. DEFINITIONS
+
+   "License" means this Source-Available Restricted Use License.
+
+   "Licensor" means LegionEdge AI Inc.
+
+   "Software" means the source code, object code, documentation, and any
+   associated files made available under this License.
+
+   "You" (or "Your") means any individual or legal entity exercising
+   permissions granted by this License.
+
+   "Fork" means a copy of the Software repository created for the purpose
+   of proposing modifications back to the original Software or maintaining
+   a derivative version of the Software.
+
+   "Modification" means any addition to, deletion from, or change in the
+   substance or structure of the Software.
+
+   "Brand Materials" means any and all trademarks, service marks, trade
+   names, logos, icons, brand imagery, visual designs, marketing materials,
+   graphic assets, and any other materials associated with the brand
+   identity of LegionEdge AI Inc., whether registered or unregistered.
+
+   "Third-Party Components" means any software libraries, frameworks,
+   modules, packages, or other components not authored by LegionEdge AI
+   Inc. that are included in, bundled with, or required by the Software.
+
+2. SOURCE AVAILABILITY
+
+   The source code of the Software is made available for viewing,
+   inspection, and reference purposes. This License does NOT constitute an
+   open-source license. The availability of the source code does not grant
+   any rights beyond those explicitly stated in this License.
+
+3. PERMITTED ACTIONS
+
+   Subject to the terms and conditions of this License, You are permitted to:
+
+   a) View and inspect the source code of the Software for reference and
+      educational purposes only.
+
+   b) Create a Fork of the Software solely for the purpose of proposing
+      Modifications to the original Software via pull requests,
+      contributions, or similar mechanisms.
+
+   c) Make Modifications to the Software directly within the original
+      codebase or within a Fork, provided that such Modifications are
+      intended for integration into the original Software or for
+      maintaining a derivative version of the Software.
+
+4. RESTRICTIONS
+
+   You are expressly prohibited from:
+
+   a) PERSONAL USE — Using the Software, in whole or in part, for any
+      personal purpose, project, or activity, unless You are acting on
+      behalf of LegionEdge AI Inc.
+
+   b) COMMERCIAL USE — Using the Software, in whole or in part, for any
+      commercial purpose, including but not limited to selling, licensing,
+      sublicensing, distributing for profit, offering as a service, or
+      incorporating the Software into any product or service offered
+      commercially, unless You are acting on behalf of LegionEdge AI Inc.
+
+   c) BUSINESS USE — Using the Software, in whole or in part, for any
+      internal business operations, tooling, infrastructure, or any other
+      business-related purpose, unless You are acting on behalf of
+      LegionEdge AI Inc.
+
+   d) REDISTRIBUTION — Distributing, publishing, sublicensing, or
+      otherwise making the Software available to third parties in any form,
+      except as a Fork under the same terms and conditions of this License.
+
+   e) REMOVAL OF NOTICES — Removing, altering, or obscuring any copyright
+      notices, license notices, or attribution notices contained in the
+      Software.
+
+   f) CIRCUMVENTION — Using any technical or legal mechanism to circumvent
+      the restrictions of this License, including but not limited to
+      creating wrapper libraries, abstraction layers, or intermediary
+      services that expose the functionality of the Software to
+      unauthorized users.
+
+   g) REVERSE ENGINEERING AND DECOMPILATION — Reverse engineering,
+      decompiling, disassembling, or otherwise attempting to derive the
+      source code, underlying ideas, algorithms, or structure of any
+      compiled, minified, bundled, or otherwise processed form of the
+      Software, except to the limited extent that such activity is
+      expressly permitted by applicable law notwithstanding this
+      restriction. For the avoidance of doubt, the availability of the
+      source code under this License does not grant permission to reverse
+      engineer any compiled or processed artifacts beyond what is
+      provided in source form.
+
+5. TRADEMARKS AND BRAND MATERIALS
+
+   a) NO LICENSE GRANTED — This License does not grant You any right,
+      title, or interest in or to any Brand Materials of LegionEdge AI Inc.
+      No permission is given, whether express or implied, to use, display,
+      reproduce, modify, distribute, or create derivative works of any
+      Brand Materials.
+
+   b) BRAND IMAGERY AND LOGOS — All logos, icons, brand imagery, and
+      visual design assets included in or associated with the Software
+      are the exclusive property of LegionEdge AI Inc. and are not covered
+      by any permissions granted under this License. These materials are
+      provided solely for the purpose of identifying the Software as a
+      product of LegionEdge AI Inc. and must not be used for any other
+      purpose.
+
+   c) MARKETING AND PROMOTIONAL MATERIALS — No marketing materials,
+      promotional content, documentation imagery, or other brand-related
+      collateral associated with the Software or LegionEdge AI Inc. may be
+      used, reproduced, or distributed without prior written authorization
+      from LegionEdge AI Inc.
+
+   d) NO IMPLIED AFFILIATION — You may not use any Brand Materials in a
+      manner that suggests sponsorship, endorsement, affiliation, or any
+      official connection with LegionEdge AI Inc. without prior written
+      consent.
+
+   e) FORK RESTRICTIONS — If You create a Fork of the Software, You must
+      remove or replace all Brand Materials from Your Fork. You may not
+      represent Your Fork as an official product or release of
+      LegionEdge AI Inc.
+
+6. NO PATENT GRANT
+
+   a) This License does not grant You any rights under any patents,
+      patent applications, or patent claims owned, controlled, or
+      licensable by LegionEdge AI Inc., whether now existing or hereafter
+      acquired.
+
+   b) No express, implied, or estoppel patent license is granted by
+      LegionEdge AI Inc. to You under this License, including but not
+      limited to any patent claims that may be infringed by the Software
+      or any Modification thereof.
+
+   c) If You institute patent litigation (including a cross-claim or
+      counterclaim in a lawsuit) against LegionEdge AI Inc. or any
+      contributor alleging that the Software constitutes patent
+      infringement, all rights granted to You under this License shall
+      terminate immediately as of the date such litigation is filed.
+
+   d) Nothing in this License shall be construed as an authorization or
+      inducement to infringe any third-party patent. You assume all risk
+      and liability for any patent infringement arising from Your use of,
+      access to, or Modification of the Software.
+
+7. EXCLUSIVE USE RIGHTS
+
+   All rights to use the Software for personal, commercial, or business
+   purposes are exclusively reserved to LegionEdge AI Inc. No other
+   individual, organization, corporation, partnership, or legal entity of
+   any kind is granted any right to use the Software beyond what is
+   explicitly stated in Section 3 (Permitted Actions).
+
+8. CONTRIBUTIONS
+
+   Any Modifications or contributions submitted to the original Software
+   repository shall be subject to this License. By submitting a
+   contribution, You agree to assign all intellectual property rights in
+   such contribution to LegionEdge AI Inc.
+
+9. THIRD-PARTY DEPENDENCIES AND COMPONENTS
+
+   a) The Software may include, depend upon, or be distributed alongside
+      Third-Party Components that are governed by their own respective
+      license terms. This License does not alter, override, or supersede
+      the license terms of any Third-Party Components.
+
+   b) You are solely responsible for reviewing, understanding, and
+      complying with the license terms of all Third-Party Components
+      included in or required by the Software.
+
+   c) LegionEdge AI Inc. makes no representations or warranties regarding
+      the licensing, functionality, security, or fitness for purpose of
+      any Third-Party Components.
+
+   d) A list of known Third-Party Components and their respective licenses
+      may be provided in a separate THIRD-PARTY-NOTICES file or equivalent
+      documentation. The absence of such a file does not relieve You of
+      Your obligation to identify and comply with applicable third-party
+      license terms.
+
+10. NO WARRANTY
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+    IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+    OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE,
+    ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+    OTHER DEALINGS IN THE SOFTWARE.
+
+11. TERMINATION
+
+    a) This License is effective until terminated.
+
+    b) Your rights under this License will terminate automatically and
+       without notice if You fail to comply with any term of this License.
+
+    c) Upon termination, You must destroy all copies of the Software in
+       Your possession or control, including any Forks.
+
+    d) LegionEdge AI Inc. reserves the right to terminate this License at
+       any time, for any reason, with or without notice.
+
+12. LICENSE VERSIONING AND UPDATES
+
+    a) LegionEdge AI Inc. may publish revised and/or new versions of this
+       License from time to time. Each version will be given a
+       distinguishing version number.
+
+    b) LegionEdge AI Inc. reserves the right, at its sole discretion, to
+       modify, update, or replace this License with a new version at any
+       time. Updated versions will be identified by an incremented version
+       number and will be posted in the Software repository or at a
+       location designated by LegionEdge AI Inc.
+
+    c) Unless otherwise specified by LegionEdge AI Inc., the most recent
+       version of this License shall govern all use of the Software. By
+       continuing to access or use the Software after a new version of
+       this License has been published, You accept and agree to be bound
+       by the terms of the updated License.
+
+    d) If You do not agree to the terms of an updated License, You must
+       immediately cease all use of the Software and destroy all copies
+       in Your possession or control, including any Forks.
+
+13. AUDIT RIGHTS
+
+    a) LegionEdge AI Inc. reserves the right to audit Your use of the
+       Software at any time to verify compliance with this License. You
+       agree to cooperate fully with any such audit and to provide
+       LegionEdge AI Inc. with reasonable access to relevant systems,
+       records, and documentation.
+
+    b) Audits may be conducted by LegionEdge AI Inc. or by a qualified
+       third party designated by LegionEdge AI Inc., upon reasonable
+       notice.
+
+    c) If an audit reveals non-compliance with any term of this License,
+       You shall be responsible for all reasonable costs incurred by
+       LegionEdge AI Inc. in conducting the audit, in addition to any
+       other remedies available under this License or applicable law.
+
+    d) The audit rights granted under this section shall survive
+       termination of this License indefinitely.
+
+14. GOVERNING LAW AND DISPUTE RESOLUTION
+
+    a) This License shall be governed by and construed in accordance with
+       the laws of the jurisdiction in which LegionEdge AI Inc. is
+       incorporated, without regard to its conflict of law provisions.
+
+    b) Any dispute, controversy, or claim arising out of or relating to
+       this License, or the breach, termination, or invalidity thereof,
+       shall first be submitted to good-faith mediation between the
+       parties for a period of no less than thirty (30) days.
+
+    c) If mediation fails to resolve the dispute, the dispute shall be
+       submitted to binding arbitration administered in the jurisdiction
+       in which LegionEdge AI Inc. is incorporated, in accordance with the
+       arbitration rules then in effect in that jurisdiction.
+
+    d) The arbitrator's decision shall be final and binding on both
+       parties. Judgment upon the award rendered by the arbitrator may be
+       entered in any court of competent jurisdiction.
+
+    e) Notwithstanding the foregoing, LegionEdge AI Inc. retains the right
+       to seek injunctive or other equitable relief in any court of
+       competent jurisdiction to prevent the actual or threatened
+       infringement, misappropriation, or violation of its intellectual
+       property rights, copyrights, trademarks, trade secrets, patents,
+       or Brand Materials.
+
+    f) Each party shall bear its own costs and attorney's fees in
+       connection with any dispute resolution proceeding, except as
+       otherwise ordered by the arbitrator or court.
+
+15. SURVIVAL
+
+    The following sections shall survive termination or expiration of this
+    License indefinitely and shall continue to bind You regardless of
+    whether this License has been terminated, how it was terminated, or
+    the reason for termination: Section 1 (Definitions), Section 4
+    (Restrictions), Section 5 (Trademarks and Brand Materials), Section 6
+    (No Patent Grant), Section 7 (Exclusive Use Rights), Section 8
+    (Contributions), Section 9 (Third-Party Dependencies and Components),
+    Section 10 (No Warranty), Section 13 (Audit Rights), Section 14
+    (Governing Law and Dispute Resolution), Section 15 (Survival),
+    Section 16 (Severability), and Section 17 (Entire Agreement).
+
+16. SEVERABILITY
+
+    If any provision of this License is held to be unenforceable or
+    invalid, that provision shall be enforced to the maximum extent
+    possible, and the remaining provisions shall remain in full force and
+    effect.
+
+17. ENTIRE AGREEMENT
+
+    This License constitutes the entire agreement between You and
+    LegionEdge AI Inc. regarding the Software and supersedes all prior
+    agreements and understandings, whether written or oral.
+
+For inquiries regarding licensing, permissions, or commercial use, contact
+LegionEdge AI Inc. directly.

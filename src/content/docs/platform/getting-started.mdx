@@ -1,0 +1,90 @@
+---
+title: "Getting Started"
+description: "Install Nokuva and create your first project"
+---
+
+Nokuva is an AI-powered design tool that generates production-ready UI components from natural language descriptions. This guide walks you through installation, setup, and creating your first project in under five minutes.
+
+## System Requirements
+
+Before installing Nokuva, verify your system meets these specifications:
+
+| Requirement | Minimum | Recommended |
+|---|---|---|
+| **OS** | Windows 10, macOS 12, Ubuntu 20.04 | Windows 11, macOS 14, Ubuntu 22.04 |
+| **RAM** | 8 GB | 16 GB |
+| **Disk Space** | 2 GB | 5 GB |
+| **Display** | 1280×720 | 1920×1080 or higher |
+| **GPU** | Integrated graphics | Dedicated GPU with WebGPU support |
+
+## Installation
+
+Download the installer for your operating system from [nokuva.com/download](https://nokuva.com/download). The download page detects your platform automatically and provides the appropriate package.
+
+**Windows** — Run the `.exe` installer and follow the prompts. Nokuva installs to Program Files by default and adds itself to your PATH.
+
+**macOS** — Open the `.dmg` file and drag Nokuva into Applications. On first launch, allow the app in System Settings → Privacy & Security if prompted.
+
+**Linux** — Use the `.AppImage` for universal compatibility or install the `.deb` package on Debian-based distributions. Make the AppImage executable with `chmod +x` before running.
+
+## Initial Setup
+
+Launch Nokuva for the first time to begin the setup wizard:
+
+**Sign in** — Authenticate with email, Google, or GitHub. Your account enables cloud sync, collaboration, and AI generation.
+
+**Choose workspace** — Select a local directory for storing project files. This becomes your workspace root and can be changed later in Settings.
+
+**Select plan** — The free tier includes three projects and limited AI generations per month. Paid plans unlock unlimited projects, priority AI processing, and advanced collaboration.
+
+## Create Your First Project
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>N</Kbd> on Windows/Linux or <Kbd>⌘</Kbd> + <Kbd>N</Kbd> on macOS to create a new project. Choose a starting point:
+
+- **Blank Canvas** — empty workspace for freeform design
+- **Template** — pre-built layouts for landing pages, dashboards, or mobile apps
+- **Import** — bring in existing Figma files or design systems
+
+Name your project, select a framework target (React, Vue, or Svelte), and click **Create**. Nokuva sets up your workspace with a default canvas and theme configuration.
+
+## Generate Your First Component
+
+With your project open, press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to open the AI command bar. Describe what you want to build in natural language:
+
+> "A pricing card with three tiers — free, pro, and enterprise — each with a feature list and a call-to-action button."
+
+Press <Kbd>Enter</Kbd> and Nokuva generates the component in real time. The AI produces fully structured, layered elements that you can select, rearrange, and customize immediately.
+
+Click any element to open the Inspector Panel on the right. Adjust typography, colors, spacing, and layout properties. Every change updates the underlying code instantly.
+
+## Preview and Test
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>P</Kbd> to launch the live preview window. Your design renders as real, interactive UI in an isolated browser frame. Test responsive behavior by dragging viewport handles or selecting preset device sizes from the toolbar.
+
+The preview supports hot reloading — edits on the canvas reflect instantly without full page refresh.
+
+## Export Production Code
+
+Click **Export** in the top-right toolbar when your design is ready. Nokuva offers several output formats:
+
+| Format | Description |
+|---|---|
+| **React + Tailwind** | JSX components with Tailwind CSS utility classes |
+| **React + CSS Modules** | JSX components with scoped CSS module files |
+| **Vue SFC** | Single-file Vue components with scoped styles |
+| **Static HTML** | Standalone HTML with inline styles |
+
+Select your format, configure naming conventions, and click **Export**. Nokuva generates clean, well-structured code files ready to integrate into your codebase.
+
+<Chip color="primary">Tip</Chip> Enable auto-update in Settings to stay current with the latest features and AI improvements. Nokuva applies updates in the background and prompts for restart only when necessary.
+
+## Next Steps
+
+You've created your first Nokuva project and exported production code. Continue exploring:
+
+- Understand the [Virtual DOM](/docs/platform/virtual-dom) and how Nokuva's rendering pipeline works
+- Browse the [Component Library](/docs/platform/components) for pre-built, customizable UI elements
+- Customize visual identity with the [Theme System](/docs/platform/theme-system)
+- Automate workflows using the [API Reference](/docs/platform/api-reference)
+- Master the canvas and editing tools in the [Editor](/docs/editor) section
+- Track design changes with [Version Control](/docs/version-control)

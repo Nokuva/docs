@@ -1,0 +1,54 @@
+---
+title: Editor Overview
+description: A comprehensive introduction to the Nokuva editor interface, workspace layout, and panel system.
+---
+
+The Nokuva editor is where your ideas take shape. It provides a unified workspace combining spatial design tools, AI generation, and real-time code output in a single interface optimized for speed and precision.
+
+## Workspace Layout
+
+The editor is organized into four primary zones that work together to keep you productive:
+
+- **Toolbar** — runs along the top of the window and provides access to project settings, export options, collaboration controls, and the AI command bar
+- **Layer Panel** — occupies the left sidebar and displays the full hierarchy of elements on your canvas, organized as a collapsible tree
+- **Canvas** — the central workspace where you visually compose, arrange, and manipulate your design elements
+- **Inspector Panel** — sits on the right sidebar and surfaces contextual properties for whatever element is currently selected
+
+Each panel can be resized by dragging its border, collapsed to maximize canvas space, or detached into a floating window for multi-monitor setups. Press <Kbd>Ctrl</Kbd> + <Kbd>{"\\"}</Kbd> to toggle the sidebars simultaneously.
+
+## The Toolbar
+
+The toolbar anchors the top edge of the editor and adapts its contents based on your current context. At rest, it displays the project name, active branch indicator, zoom level, and a set of global actions.
+
+Key toolbar features include:
+
+- **AI Command Bar** — press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to open the natural language input for generating or modifying components
+- **Device Preview** — switch between desktop, tablet, and mobile viewports to test responsive layouts
+- **Collaboration Avatars** — see who else is working in the project with live presence indicators
+- **Export Button** — open the export panel to generate production code in your chosen framework
+
+## Navigation Basics
+
+Navigating the canvas is designed to feel natural whether you prefer a mouse, trackpad, or keyboard:
+
+| Action | Mouse | Keyboard |
+|---|---|---|
+| **Pan** | Middle-click drag | Hold <Kbd>Space</Kbd> + drag |
+| **Zoom** | Scroll wheel | <Kbd>Ctrl</Kbd> + <Kbd>=</Kbd> / <Kbd>Ctrl</Kbd> + <Kbd>-</Kbd> |
+| **Zoom to fit** | — | <Kbd>Ctrl</Kbd> + <Kbd>1</Kbd> |
+| **Zoom to selection** | — | <Kbd>Ctrl</Kbd> + <Kbd>2</Kbd> |
+
+The minimap in the bottom-right corner of the canvas provides an overview of your entire workspace. Click and drag within the minimap to jump to any region instantly.
+
+## Customizing Your Workspace
+
+Nokuva remembers your workspace layout per project. You can further customize the editing environment through **Settings → Editor Preferences**, where you can configure:
+
+- **Grid visibility and spacing** — toggle snap-to-grid and adjust the grid density
+- **Theme** — the editor uses an ultra-dark interface by default, with accent color customization
+- **Font rendering** — choose between system rendering and Nokuva's built-in subpixel renderer for crisper text on the canvas
+- **Performance mode** — reduce visual effects on large projects to maintain a smooth editing experience
+
+## Context Menus
+
+Right-click any element on the canvas or in the layer panel to open a context menu with relevant actions. Context menus are fully searchable — start typing immediately after right-clicking to filter available commands. This is one of the fastest ways to access deeply nested operations without memorizing shortcuts.

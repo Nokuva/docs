@@ -1,0 +1,12 @@
+{
+  "title": "Version Control",
+  "description": "Track and manage design changes",
+  "pages": [
+    "index",
+    "branches",
+    "commits",
+    "collaboration",
+    "history",
+    "conflicts"
+  ]
+}

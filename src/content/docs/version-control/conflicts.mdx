@@ -1,0 +1,70 @@
+---
+title: Merge Conflicts
+description: Understand how design conflicts arise in Nokuva, resolve them visually, and adopt practices that minimize their occurrence.
+---
+
+When two collaborators modify the same element on different branches, Nokuva cannot automatically determine which change should take precedence. This situation produces a merge conflict that requires manual resolution before the branches can be combined.
+
+## How Conflicts Arise
+
+Conflicts occur when competing changes target the same property of the same element. Nokuva tracks changes at the property level, so two people can safely edit different properties of the same component without conflict. A conflict only surfaces when both branches alter the exact same attribute — for example, both changing the background color of the same button.
+
+Common scenarios that produce conflicts:
+
+- Two designers restyle the same component on separate branches
+- One branch deletes an element that another branch modifies
+- Both branches reorganize the same section of the layer hierarchy
+- Competing changes to shared theme tokens that affect multiple components
+
+Nokuva detects conflicts at merge time and blocks the merge until every conflict is resolved. No changes are lost — both versions are preserved for you to compare and choose between.
+
+## The Conflict Resolution Interface
+
+When you attempt to merge a branch that contains conflicts, Nokuva opens the **Conflict Resolution** view. This dedicated interface presents each conflict as a side-by-side comparison with three panels:
+
+- **Base** — the common ancestor state before either branch made changes
+- **Current** — the version from your active branch
+- **Incoming** — the version from the branch being merged
+
+Each conflict is listed in a scrollable sidebar on the left, grouped by artboard and element. Click any conflict to focus the canvas on that element and see the visual difference between versions.
+
+## Resolving Conflicts
+
+For each conflict, you have several resolution options:
+
+**Accept Current** — keep your branch's version and discard the incoming change. Use this when your change is intentional and should override the other.
+
+**Accept Incoming** — adopt the change from the branch being merged and discard your version. Use this when the incoming change is more recent or more correct.
+
+**Accept Base** — revert to the original state before either branch made changes. This effectively discards both modifications.
+
+**Manual Merge** — open the element in a special editing mode where you can combine aspects of both versions. Select specific properties from each side to construct a hybrid result that incorporates the best of both changes.
+
+Press <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>M</Kbd> to cycle through unresolved conflicts. Each conflict must be explicitly resolved before the merge can complete. The resolution toolbar shows your progress as a fraction of resolved versus total conflicts.
+
+## Visual Diffing During Resolution
+
+Nokuva overlays visual indicators on the canvas during conflict resolution to make differences immediately apparent:
+
+- **Red highlights** mark properties from the current branch
+- **Blue highlights** mark properties from the incoming branch
+- **Strikethrough elements** indicate deletions
+- **Dashed outlines** indicate elements that were moved or reparented
+
+You can toggle between an overlay mode that shows both versions superimposed and a split mode that displays them side by side. The toggle is located in the conflict resolution toolbar at the top of the canvas.
+
+## Completing the Merge
+
+Once every conflict is resolved, the **Complete Merge** button becomes active. Clicking it finalizes the merge, creates a merge commit with a summary of all resolutions, and returns you to the normal editing view.
+
+If you decide mid-resolution that you want to abort, press <Kbd>Esc</Kbd> or click **Cancel Merge** in the toolbar. This returns both branches to their pre-merge state with no changes applied.
+
+## Preventing Conflicts
+
+The best conflict is the one that never happens. Adopt these practices to minimize how often your team encounters merge conflicts:
+
+- **Keep branches short-lived** — merge frequently so branches don't diverge too far from main
+- **Divide work by area** — assign different artboards or sections to different designers to reduce overlap
+- **Communicate active work** — use Nokuva's presence indicators to see where teammates are working before editing the same elements
+- **Lock elements during major refactors** — use the locking feature to signal that an element is undergoing significant changes and should not be modified elsewhere
+- **Use component variants** — instead of modifying a shared component directly, create a new variant on your branch to avoid touching the same source definition

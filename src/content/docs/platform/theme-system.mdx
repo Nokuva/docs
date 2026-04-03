@@ -1,0 +1,108 @@
+---
+title: "Theme System"
+description: "Control the visual identity of your entire project through Nokuva's centralized design token system — colors, typography, spacing, and full customization"
+---
+
+Nokuva's theme system provides a single source of truth for every visual decision in your project. By defining design tokens centrally, you ensure consistency across all components and make sweeping visual changes as simple as updating a single value.
+
+## Design Tokens
+
+Design tokens are the atomic building blocks of your theme. Each token represents a named value — a color, a font size, a spacing unit, a border radius — that components reference instead of using hardcoded values.
+
+When you change a token, every component that references it updates automatically across your entire project. This indirection is what makes global redesigns, theme switching, and brand customization practical at scale.
+
+Nokuva organizes tokens into five categories:
+
+- **Color** — palette definitions, semantic mappings, and opacity variants
+- **Typography** — font families, size scale, weight mappings, and line heights
+- **Spacing** — a consistent scale for padding, margins, and gaps
+- **Radii** — border radius values from sharp corners to fully rounded
+- **Shadows** — elevation levels for depth and visual hierarchy
+
+## Color System
+
+The color system is built on a layered architecture that separates raw palette values from their semantic usage.
+
+### Palette
+
+The palette defines your raw color values. Each color has a base hue and a scale of ten shades ranging from 50 (lightest) to 950 (darkest). Nokuva generates perceptually uniform shade scales automatically when you provide a single base color.
+
+### Semantic Colors
+
+Semantic tokens map palette values to their purpose in the interface:
+
+| Token | Purpose | Default |
+|---|---|---|
+| **background** | Page and surface backgrounds | Gray 950 |
+| **foreground** | Primary text and icons | Gray 50 |
+| **primary** | Brand actions and interactive elements | Blue 500 |
+| **secondary** | Supporting actions and labels | Gray 400 |
+| **accent** | Highlights and decorative elements | Violet 500 |
+| **destructive** | Error states and destructive actions | Red 500 |
+| **success** | Confirmation and positive states | Green 500 |
+| **warning** | Caution states and alerts | Amber 500 |
+| **muted** | Subdued backgrounds and borders | Gray 800 |
+
+Reference semantic tokens in the Inspector by typing the token name in any color field. Nokuva autocompletes token names as you type.
+
+## Typography Scale
+
+The typography system defines a modular scale that ensures visual harmony across all text elements in your project.
+
+### Font Families
+
+Define up to three font family tokens:
+
+- **Sans** — the default font for body text and UI elements
+- **Serif** — an optional font for editorial or decorative text
+- **Mono** — a monospaced font for code and technical content
+
+### Size Scale
+
+Nokuva uses a type scale with named steps that map to specific pixel values. The default scale follows a 1.25 ratio:
+
+| Token | Size | Typical Use |
+|---|---|---|
+| **xs** | 12px | Captions, fine print |
+| **sm** | 14px | Secondary text, labels |
+| **base** | 16px | Body text |
+| **lg** | 18px | Lead paragraphs |
+| **xl** | 20px | Section headings |
+| **2xl** | 24px | Page headings |
+| **3xl** | 30px | Hero titles |
+| **4xl** | 36px | Display text |
+
+Adjust the base size or the scale ratio in the theme editor, and every step recalculates proportionally.
+
+## Spacing Scale
+
+The spacing scale provides a set of consistent values used for padding, margins, and gap properties throughout your components. The default scale doubles at each step:
+
+| Token | Value |
+|---|---|
+| **1** | 4px |
+| **2** | 8px |
+| **3** | 12px |
+| **4** | 16px |
+| **6** | 24px |
+| **8** | 32px |
+| **12** | 48px |
+| **16** | 64px |
+
+Components reference spacing tokens by name rather than raw pixel values, so adjusting the scale updates every component that uses it.
+
+## Customizing Your Theme
+
+Open the theme editor from **Project Settings → Theme** or press <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>T</Kbd>. The editor presents all token categories in a visual interface where you can adjust values with color pickers, sliders, and numeric inputs.
+
+Changes in the theme editor preview live on the canvas. Toggle the **Preview** switch to see how your modifications affect existing components before committing them.
+
+### Creating Theme Variants
+
+Nokuva supports multiple theme variants within a single project. Create a new variant by clicking **Add Variant** in the theme editor. Each variant maintains its own set of token overrides while inheriting any values not explicitly defined from the base theme.
+
+Switch between variants using the theme selector in the toolbar. This is particularly useful for maintaining light and dark modes, brand variations, or seasonal themes within the same design system.
+
+### Exporting Tokens
+
+Export your theme tokens as CSS custom properties, Tailwind CSS configuration, or a raw JSON file from the theme editor's export menu. This ensures that the exact values used in your Nokuva designs carry over to your production codebase without manual translation.

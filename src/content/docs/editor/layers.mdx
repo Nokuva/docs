@@ -1,0 +1,69 @@
+---
+title: Layers & Hierarchy
+description: Manage the structure of your designs with Nokuva's layer panel — ordering, grouping, nesting, visibility, and locking.
+---
+
+Every element on your canvas exists within a structured layer hierarchy. The **Layers Panel** on the left side of the editor gives you full control over how elements are organized, ordered, and nested within your design.
+
+## The Layer Panel
+
+Open the Layers Panel by clicking the stacked layers icon in the left toolbar or pressing <Kbd>F7</Kbd>. The panel displays a tree view of every element on the current artboard, listed from top to bottom in visual stacking order.
+
+Each layer entry shows:
+
+- **Element name** — editable by double-clicking the label
+- **Type icon** — indicating whether the layer is a frame, text, image, component instance, or group
+- **Visibility toggle** — the eye icon hides or reveals the element on canvas
+- **Lock toggle** — the padlock icon prevents accidental selection and editing
+
+Selecting a layer in the panel highlights the corresponding element on canvas, and vice versa. Hold <Kbd>Ctrl</Kbd> to select multiple layers, or <Kbd>Shift</Kbd> to select a contiguous range.
+
+## Ordering Layers
+
+The vertical position of a layer in the panel determines its stacking order on the canvas. Elements higher in the list render on top of elements lower in the list.
+
+Reorder layers with these shortcuts:
+
+| Action | Shortcut |
+|---|---|
+| Bring to front | <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>]</Kbd> |
+| Send to back | <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>[</Kbd> |
+| Bring forward one level | <Kbd>Ctrl</Kbd> + <Kbd>]</Kbd> |
+| Send backward one level | <Kbd>Ctrl</Kbd> + <Kbd>[</Kbd> |
+
+You can also drag layers directly within the panel to reposition them in the hierarchy.
+
+## Grouping Elements
+
+Select multiple elements and press <Kbd>Ctrl</Kbd> + <Kbd>G</Kbd> to combine them into a group. Groups act as containers — moving, scaling, or rotating a group applies the transformation to all children.
+
+Groups can be nested inside other groups to create deep hierarchies. This is useful for organizing complex sections like navigation bars, card layouts, or multi-step forms.
+
+To ungroup, select the group and press <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>G</Kbd>. All children return to the parent scope at the same position they occupied within the group.
+
+### Frames vs. Groups
+
+Nokuva distinguishes between **groups** and **frames**:
+
+- **Groups** are transparent wrappers with no visual properties of their own. They exist purely for organizational purposes and do not clip their children.
+- **Frames** are layout containers that can have their own background, padding, border radius, and overflow behavior. Frames also support auto-layout for flexbox-style positioning.
+
+Convert a group to a frame by selecting it and pressing <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>F</Kbd>, or use the context menu.
+
+## Nesting and Reparenting
+
+Drag any layer onto another frame or group in the panel to reparent it. A blue insertion indicator shows where the element will land in the hierarchy. Nokuva automatically recalculates position coordinates so the element stays in its visual location on the canvas even after reparenting.
+
+Deep nesting is supported but keep your hierarchy manageable. A flat structure with well-named groups is easier to navigate than deeply nested trees with generic labels.
+
+## Visibility and Locking
+
+Toggle visibility on any layer by clicking the eye icon or pressing <Kbd>Ctrl</Kbd> + <Kbd>H</Kbd> with the layer selected. Hidden layers are excluded from exports and preview mode but remain part of the project structure.
+
+Lock a layer by clicking the padlock icon or pressing <Kbd>Ctrl</Kbd> + <Kbd>L</Kbd>. Locked layers appear on the canvas with a subtle lock badge and cannot be selected via click. This is especially useful for background images, layout grids, and other foundational elements that you don't want to accidentally move.
+
+Both visibility and lock states can be toggled on groups, which cascades the state to all children within that group.
+
+## Search and Filter
+
+For complex designs with hundreds of layers, use the search field at the top of the Layers Panel to filter by name. You can also filter by element type using the dropdown — show only text layers, only images, only component instances, or only hidden elements to quickly find what you need.

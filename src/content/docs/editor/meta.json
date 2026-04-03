@@ -1,0 +1,12 @@
+{
+  "title": "Editor",
+  "description": "Master the Nokuva editor",
+  "pages": [
+    "index",
+    "canvas",
+    "layers",
+    "ai-generation",
+    "shortcuts",
+    "inspector"
+  ]
+}

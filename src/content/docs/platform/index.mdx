@@ -1,0 +1,81 @@
+---
+title: "Platform Overview"
+description: "Understanding Nokuva's architecture and core concepts"
+---
+
+Nokuva is built on a modern, performance-first architecture that transforms how designers and developers collaborate on production interfaces. At its core, the platform uses a Virtual DOM to enable real-time rendering, seamless version control, and instant code generation without compromising on visual fidelity or creative freedom.
+
+## Architecture Principles
+
+The Nokuva platform is designed around three foundational principles that shape every technical decision and user-facing feature.
+
+**Declarative design state.** Every element on the canvas exists as a structured node in an immutable data tree. Changes create new versions of the tree rather than mutating existing nodes, enabling powerful time-travel debugging, instant undo/redo, and conflict-free collaborative editing.
+
+**Real-time synchronization.** The platform maintains a persistent connection between your local editor and the cloud sync engine. Changes propagate to collaborators in milliseconds, and conflicts resolve automatically using operational transformation algorithms refined over years of production use.
+
+**Code as a first-class output.** Nokuva doesn't generate code as an afterthought. The entire rendering pipeline is designed to produce clean, semantic, production-ready output. What you see on the canvas maps one-to-one with the code you export, with no hidden magic or post-processing required.
+
+## The Virtual DOM
+
+At the heart of Nokuva's rendering system is a Virtual DOM that represents your design as a lightweight, serializable data structure. Instead of directly manipulating visual elements on screen, every edit updates the Virtual DOM, which then reconciles changes and renders them efficiently to the canvas.
+
+This architecture delivers several critical advantages. The Virtual DOM enables **instant undo and redo** by storing snapshots of the tree at each state transition. It powers **real-time collaboration** by syncing tree deltas between clients rather than full document state. It makes **version control** natural, treating design changes like code commits in Git. And it ensures **predictable code generation** because the Virtual DOM is already structured like a component tree.
+
+When you place a button on the canvas, Nokuva creates a Virtual DOM node with properties for variant, color, size, label, and interactive states. When you adjust the button's color in the Inspector, Nokuva creates a new node with the updated color property and schedules a reconciliation pass. The reconciler compares the old and new nodes, identifies the minimal set of changes, and applies only those changes to the canvas renderer.
+
+This diffing and patching strategy is what makes Nokuva feel instantaneous even with hundreds of components on a single artboard. Only the elements that actually changed are redrawn, while everything else remains untouched.
+
+## Component Model
+
+Components in Nokuva are reusable design elements backed by Virtual DOM templates. Each component is a function that accepts props and returns a node tree. When you create a component instance on the canvas, Nokuva evaluates the component function with the instance's specific props and inserts the resulting nodes into the parent tree.
+
+This functional component model enables powerful composition patterns. Components can accept other components as children, creating nested hierarchies that mirror the structure of modern UI frameworks like React and Vue. Props can be primitive values, theme tokens, or even functions that respond to user interactions.
+
+Variants are implemented as conditional branches within a component's render function. A button with primary, secondary, and ghost variants evaluates which branch to take based on the `variant` prop, returning different style nodes for each case. This keeps variant logic colocated with the component definition and makes it trivial to add new variants without duplicating structure.
+
+## Theme System Integration
+
+The theme system is tightly integrated with the Virtual DOM. Every visual property that can reference a design token — colors, typography, spacing, shadows, radii — stores a token reference rather than a raw value. When the Virtual DOM reconciles a node, it resolves token references against the active theme before passing values to the renderer.
+
+This indirection means switching themes is as simple as swapping out the token resolver. The Virtual DOM tree itself doesn't change — only the values it resolves to. This is what enables instant theme previews, per-component theme overrides, and the ability to export the same design with different theme configurations without recreating the canvas.
+
+## Rendering Pipeline
+
+The full rendering pipeline flows through six stages:
+
+1. **Edit** — user interaction or AI generation produces a Virtual DOM mutation
+2. **Validate** — the mutation passes through validation rules and constraint checks
+3. **Apply** — if valid, the mutation creates a new tree node and updates the tree
+4. **Reconcile** — the reconciler diffs the old and new trees to identify changes
+5. **Render** — the canvas renderer applies minimal updates to visual elements
+6. **Sync** — the change serializes and syncs to collaborators and version history
+
+Each stage is isolated and testable. Validation rules run independently of rendering logic. The reconciler has no knowledge of how elements are drawn on screen. The renderer doesn't care how changes were created. This separation makes the pipeline extremely robust and allows different rendering backends — the editor canvas, the live preview window, and the code generator — to share the same Virtual DOM evaluation logic.
+
+## Performance Characteristics
+
+Nokuva's Virtual DOM is optimized for the unique constraints of design tools, where documents can contain thousands of elements and interactive edits happen many times per second.
+
+The reconciler uses a heuristic-based diffing algorithm that completes in linear time proportional to the number of changed nodes, not the total tree size. Most edits touch only one or two nodes, so reconciliation typically finishes in under a millisecond even in large projects.
+
+The rendering layer uses a dirty rectangle system that redraws only the regions of the canvas affected by Virtual DOM changes. When you move a single element, only its bounding box and any overlapping translucent elements are repainted. The rest of the canvas remains cached from the previous frame.
+
+Tree snapshots for undo/redo use structural sharing to avoid copying the entire tree on every change. Unchanged subtrees are shared between snapshots, so each snapshot only stores the nodes that differ from its parent. A project with 100 undo steps might store only 5% more data than the current state because 95% of nodes are shared across snapshots.
+
+## Code Generation
+
+The code generator traverses the Virtual DOM tree and emits source code in your target framework syntax. Because the tree is already structured as a component hierarchy with props, variants, and theme token bindings, the translation to JSX or Vue templates is largely mechanical.
+
+Each Virtual DOM node type has a corresponding code template. A button node maps to a `<Button>` JSX element with props extracted from the node's properties. A text node maps to a `<span>` or `<p>` element depending on its semantic role. Layout containers map to `<div>` elements with appropriate flexbox or grid styles.
+
+The generator preserves semantic structure, proper nesting, and accessibility attributes throughout the transformation. The output code looks hand-written because it reflects the same logical structure a developer would create manually.
+
+## Next Steps
+
+Now that you understand the platform architecture, explore how these concepts apply in practice:
+
+- Walk through [Getting Started](/docs/platform/getting-started) to install Nokuva and create your first project
+- Dive deep into the [Virtual DOM](/docs/platform/virtual-dom) to understand reconciliation and diffing algorithms
+- Learn about the [Component Library](/docs/platform/components) and how to build reusable design elements
+- Explore the [Theme System](/docs/platform/theme-system) for managing design tokens across your project
+- Review the [API Reference](/docs/platform/api-reference) for programmatic access to the platform

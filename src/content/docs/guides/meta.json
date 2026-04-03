@@ -1,0 +1,12 @@
+{
+  "title": "Guides",
+  "description": "Step-by-step guides and best practices",
+  "pages": [
+    "index",
+    "first-project",
+    "ai-prompts",
+    "responsive-design",
+    "design-system",
+    "collaboration-workflow"
+  ]
+}

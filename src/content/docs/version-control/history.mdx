@@ -1,0 +1,67 @@
+---
+title: History & Timeline
+description: Navigate your project's evolution with visual diffs, time travel, and state restoration in Nokuva.
+---
+
+Every change you make in Nokuva is recorded in a detailed timeline that lets you review, compare, and restore any previous state of your project. The history system gives you the confidence to experiment freely, knowing that nothing is ever permanently lost.
+
+## The Timeline Panel
+
+Open the Timeline Panel by clicking the clock icon in the bottom toolbar or pressing <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>H</Kbd>. The panel displays a chronological list of every commit on the current branch, with the most recent changes at the top.
+
+Each entry in the timeline shows:
+
+- **Commit message** — the description provided when the change was saved
+- **Author** — the team member who made the change
+- **Timestamp** — when the commit was created, displayed as a relative time
+- **Change summary** — the number of elements added, modified, or removed
+
+Click any entry to expand it and see a detailed breakdown of which layers and properties were affected.
+
+## Visual Diff
+
+Nokuva provides a side-by-side visual diff that makes it easy to see exactly what changed between any two points in your project's history.
+
+Select two commits in the timeline by holding <Kbd>Ctrl</Kbd> and clicking each one, then click **Compare** in the toolbar. The diff viewer opens with the earlier state on the left and the later state on the right.
+
+Changed elements are highlighted directly on the canvas:
+
+- **Green outlines** indicate newly added elements
+- **Red outlines** indicate removed elements
+- **Yellow outlines** indicate elements with modified properties
+
+Below the visual comparison, a property diff table lists every changed attribute with its before and after values. This is especially useful for catching subtle changes in spacing, color values, or typography that may not be immediately visible on the canvas.
+
+## Time Travel
+
+Time travel lets you step through your project's history state by state, previewing exactly how your design looked at any point in time. Click the **Time Travel** button in the Timeline Panel to enter time travel mode.
+
+In this mode, a scrubber bar appears at the bottom of the canvas. Drag the scrubber left or right to move backward and forward through commits. The canvas updates in real time to reflect the state of the project at each point.
+
+While in time travel mode, the editor is read-only — you cannot make changes to historical states directly. This prevents accidental modifications to your project while browsing its history.
+
+### Branching from History
+
+If you find a historical state that you want to build upon, click **Branch from Here** while viewing that state. Nokuva creates a new branch starting from the selected commit, effectively forking your project's timeline. This is a powerful way to explore alternative design directions without losing your current work.
+
+## Restoring Previous States
+
+There are several ways to bring back elements or properties from earlier versions of your project.
+
+### Full Restore
+
+Right-click any commit in the timeline and select **Restore to This State**. Nokuva creates a new commit that reverts the entire project to match the selected historical state. Your existing history is preserved — the restoration is recorded as a new change, not a deletion of subsequent commits.
+
+### Selective Restore
+
+If you only want to bring back specific elements from a previous state, enter time travel mode and navigate to the desired commit. Right-click any element on the historical canvas and select **Copy to Current**. Nokuva copies that element with all its properties into your current working state as a new layer.
+
+### Property-Level Restore
+
+From the visual diff view, you can restore individual properties. Click any changed property in the diff table and select **Revert This Property**. Only that specific value is rolled back while everything else remains unchanged.
+
+## Auto-Save History
+
+Nokuva's auto-save system creates periodic snapshots between your manual commits. These snapshots appear in the timeline as lighter entries and ensure that even uncommitted work is recoverable. Auto-save snapshots are retained for 30 days before being consolidated into the nearest manual commit.
+
+You can adjust the auto-save interval in **Settings → Version Control → Auto-Save Frequency**. The default interval is every two minutes of active editing.

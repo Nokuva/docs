@@ -1,0 +1,57 @@
+---
+title: Branches
+description: Create, switch, and merge branches in Nokuva to manage parallel workstreams and design explorations.
+---
+
+Branches let you work on different versions of your design simultaneously without affecting the main project. Every Nokuva project starts with a single **main** branch, and you can create as many additional branches as you need for features, experiments, or team workflows.
+
+## Creating a Branch
+
+Open the branch menu by clicking the branch indicator in the top toolbar or pressing <Kbd>Ctrl</Kbd> + <Kbd>B</Kbd>. Click **New Branch** and provide a name. Nokuva creates the branch as a snapshot of your current working state, so everything on the canvas carries over into the new branch immediately.
+
+You can also create a branch from any point in the commit history. Open the **History** panel, right-click a commit, and select **Create Branch Here**. This is useful when you want to explore an alternative direction from a specific moment in time.
+
+## Switching Branches
+
+Switch between branches using the branch menu dropdown. Select the branch you want to activate and Nokuva swaps the entire canvas state in place. Unsaved changes on your current branch are automatically stashed before the switch, so you never lose work.
+
+The keyboard shortcut <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>B</Kbd> opens the branch switcher with a search field, making it fast to jump between branches even in projects with many active workstreams.
+
+<Chip color="primary">Tip</Chip> The branch indicator in the toolbar changes color based on the branch status — green for clean, yellow for uncommitted changes, and orange for branches that are behind main.
+
+## Merging Branches
+
+When your work on a branch is ready to integrate into another branch, use the merge workflow. Open the branch menu, select the branch you want to merge, and click **Merge Into Current Branch**.
+
+Nokuva performs a structural comparison of both branches and combines the changes. If both branches modified different elements, the merge completes automatically. If the same element was changed on both branches, Nokuva flags a conflict and opens the visual conflict resolution tool.
+
+### Fast-Forward Merge
+
+When the target branch has no new commits since the source branch diverged, Nokuva performs a fast-forward merge. This simply moves the branch pointer forward without creating a merge commit, keeping the history linear and clean.
+
+### Three-Way Merge
+
+When both branches have diverged with independent commits, Nokuva performs a three-way merge using the common ancestor as a reference. A merge commit is created that combines the changes from both branches into a single state.
+
+## Branch Naming Conventions
+
+Consistent branch naming helps teams stay organized. Nokuva recommends the following naming pattern:
+
+| Prefix | Use Case | Example |
+|---|---|---|
+| **feature/** | New functionality or components | feature/onboarding-flow |
+| **explore/** | Design explorations and experiments | explore/dark-theme-variants |
+| **fix/** | Corrections to existing designs | fix/button-alignment |
+| **release/** | Preparing a version for handoff | release/v2.1 |
+
+Branch names must be lowercase, use hyphens instead of spaces, and cannot exceed 64 characters. Nokuva enforces these rules automatically and suggests corrections if you enter an invalid name.
+
+## Deleting Branches
+
+Remove branches you no longer need by opening the branch menu, hovering over the branch name, and clicking the trash icon. Nokuva asks for confirmation before deleting and prevents you from deleting the main branch.
+
+Deleted branches can be recovered within 30 days from **Settings → Version Control → Deleted Branches**. After 30 days, the branch data is permanently removed.
+
+## Branch Permissions
+
+On team plans, project administrators can restrict who is allowed to create, merge, and delete branches. Protected branches require a review approval before merges can be completed. Configure branch protection rules in **Project Settings → Version Control → Branch Rules**.

@@ -1,0 +1,141 @@
+---
+title: Design System Setup
+description: Create and maintain a consistent design system
+---
+
+## What is a Design System?
+
+A design system is a collection of reusable components, patterns, and guidelines that ensure consistency across your product. In Nokuva, you can build and maintain a design system that scales with your team and project needs.
+
+## Setting Up Your Design System
+
+### Define Your Theme Tokens
+
+Start by establishing your design foundations. Theme tokens are the building blocks of your design system.
+
+**Color Palette**
+
+Create a cohesive color system with primary, secondary, and semantic colors. Define your palette early to ensure consistency across all components.
+
+Open the Theme Editor by clicking <Kbd>T</Kbd> in the editor, or navigate to **Project Settings** > **Theme**. Define your core colors:
+
+- Primary colors for main actions and branding
+- Secondary colors for supporting elements
+- Semantic colors for success, warning, error, and info states
+- Neutral grays for text and backgrounds
+
+**Typography Scale**
+
+Establish a type scale that creates visual hierarchy. Define font families, sizes, weights, and line heights for headings, body text, and UI elements.
+
+In Nokuva, set your typography tokens under **Theme** > **Typography**. Create consistent naming:
+
+- Display, Heading 1-6 for titles
+- Body Large, Body, Body Small for content
+- Caption and Label for supporting text
+
+**Spacing System**
+
+Use a consistent spacing scale based on multiples of 4px or 8px. This creates rhythm and alignment throughout your interface.
+
+Define spacing tokens like <Chip>xs</Chip>, <Chip>sm</Chip>, <Chip>md</Chip>, <Chip>lg</Chip>, and <Chip>xl</Chip> in your theme settings.
+
+### Build Your Component Library
+
+**Create Base Components**
+
+Start with fundamental components that you'll use throughout your project:
+
+- Buttons with variants (primary, secondary, outline, ghost)
+- Input fields and form controls
+- Cards and containers
+- Navigation elements
+
+Right-click in the Components panel and select **New Component** or press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>. Name components clearly: `Button`, `Input`, `Card`.
+
+**Establish Variants**
+
+Each component should support different states and variations. Use Nokuva's variant system to create:
+
+- Size variants (small, medium, large)
+- Style variants (filled, outlined, text)
+- State variants (default, hover, active, disabled)
+
+Select a component and open the Variants panel on the right. Click **Add Variant** to create new options.
+
+**Document Usage Guidelines**
+
+Add descriptions to each component explaining when and how to use them. Include examples of correct usage and common mistakes to avoid.
+
+In the component properties panel, add a description field with clear guidance.
+
+## Organizing Your System
+
+**Create a Library Project**
+
+Set up a dedicated Nokuva project for your design system. This becomes your source of truth that other projects can reference.
+
+Name it clearly: `[Company] Design System` or `[Product] Component Library`.
+
+**Structure Your Components**
+
+Organize components into logical categories:
+
+- **Layout**: Grid, Container, Stack, Spacer
+- **Forms**: Input, Select, Checkbox, Radio, Switch
+- **Navigation**: Navbar, Sidebar, Tabs, Breadcrumbs
+- **Feedback**: Alert, Toast, Modal, Tooltip
+- **Data Display**: Table, List, Badge, Avatar
+
+Use folders in the Components panel to group related items.
+
+## Maintaining Consistency
+
+**Version Your System**
+
+Use Nokuva's version control to track changes to your design system. Tag major releases and document breaking changes.
+
+Commit updates with descriptive messages: "Add large button variant" or "Update primary color palette".
+
+**Create Update Workflows**
+
+Establish a process for proposing and approving component changes. Use branches for experimental updates and merge only after team review.
+
+**Keep Documentation Updated**
+
+As your design system evolves, update guidelines and examples. Include:
+
+- Component usage examples
+- Accessibility requirements
+- Responsive behavior notes
+- Migration guides for breaking changes
+
+## Sharing Your Design System
+
+**Export and Distribute**
+
+Use Nokuva's export features to share your design system with developers. Generate component code that matches your production framework.
+
+**Create Templates**
+
+Build page templates using your design system components. These give your team starting points for common layouts.
+
+**Enable Team Access**
+
+Invite team members to your design system project. Set appropriate permissions: viewers can use components, editors can modify them.
+
+Navigate to **Project Settings** > **Team** to manage access.
+
+## Best Practices
+
+**Start Small**: Begin with essential components and expand as needs arise. Don't try to build everything at once.
+
+**Stay Consistent**: Apply your tokens everywhere. Avoid one-off colors or spacing values that break the system.
+
+**Test Across Projects**: Use your design system in real projects early to identify gaps and validate decisions.
+
+**Gather Feedback**: Regularly check in with designers and developers using your system. Iterate based on their needs.
+
+**Plan for Scale**: Design components to handle edge cases and content variations from the start.
+
+A well-maintained design system accelerates your team's workflow and ensures every product feels cohesive and polished.

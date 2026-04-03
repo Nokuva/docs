@@ -1,0 +1,822 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =============================================================================
+   FUMADOCS THEME OVERRIDES
+   Map fd-* CSS variables to match the Nokuva dark palette.
+   Ultra-deep near-black backgrounds (#040405), light foreground (#e8e8ec),
+   and subtle monochrome accents.
+   ============================================================================= */
+
+:root,
+.dark,
+[data-theme="dark"] {
+    --color-fd-background: #040405;
+    --color-fd-foreground: #e8e8ec;
+    --color-fd-card: #0a0a0c;
+    --color-fd-card-foreground: #e8e8ec;
+    --color-fd-popover: #0e0e11;
+    --color-fd-popover-foreground: #e8e8ec;
+    --color-fd-primary: #e8e8ec;
+    --color-fd-primary-foreground: #0a0a0c;
+    --color-fd-secondary: #141416;
+    --color-fd-secondary-foreground: #e8e8ec;
+    --color-fd-muted: #141416;
+    --color-fd-muted-foreground: #7e7e88;
+    --color-fd-accent: rgba(255, 255, 255, 0.06);
+    --color-fd-accent-foreground: #e8e8ec;
+    --color-fd-border: rgba(255, 255, 255, 0.08);
+    --color-fd-ring: #e8e8ec;
+    --color-fd-overlay: rgba(0, 0, 0, 0.6);
+}
+
+/* =============================================================================
+   FUMADOCS SIDEBAR OVERRIDES
+   ============================================================================= */
+
+#nd-sidebar {
+    --color-fd-muted: #0e0e11;
+    --color-fd-secondary: #141416;
+    --color-fd-muted-foreground: #7e7e88;
+    --color-fd-border: rgba(255, 255, 255, 0.06);
+}
+
+#nd-sidebar [data-active="true"] {
+    background: rgba(255, 255, 255, 0.05);
+    color: #e8e8ec;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* =============================================================================
+   FUMADOCS NAVBAR OVERRIDES
+   ============================================================================= */
+
+#nd-nav {
+    background: rgba(4, 4, 5, 0.6) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* =============================================================================
+   FUMADOCS TOC OVERRIDES
+   ============================================================================= */
+
+#nd-toc [data-active="true"] {
+    color: #e8e8ec;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* =============================================================================
+   FUMADOCS SEARCH DIALOG OVERRIDES
+   ============================================================================= */
+
+[data-search-dialog] {
+    --color-fd-background: #0a0a0c;
+    --color-fd-border: rgba(255, 255, 255, 0.08);
+}
+
+/* =============================================================================
+   NOKUVA THEME DEFINITIONS
+   ============================================================================= */
+
+:root,
+.dark,
+[data-theme="dark"] {
+    --fd-nav-height: 56px;
+    --fd-tocnav-height: 40px;
+    --radius: 4px;
+    --tracking-normal: -0.01em;
+
+    --shadow-x: 0px;
+    --shadow-y: 8px;
+    --shadow-blur: 12px;
+    --shadow-spread: -4px;
+    --shadow-opacity: 0.2;
+    --shadow-color: #101828;
+    --shadow-2xs: 0px 8px 12px -4px hsl(220 42.8571% 10.9804% / 0.1);
+    --shadow-xs: 0px 8px 12px -4px hsl(220 42.8571% 10.9804% / 0.1);
+    --shadow-sm:
+        0px 8px 12px -4px hsl(220 42.8571% 10.9804% / 0.2),
+        0px 1px 2px -5px hsl(220 42.8571% 10.9804% / 0.2);
+    --shadow:
+        0px 8px 12px -4px hsl(220 42.8571% 10.9804% / 0.2),
+        0px 1px 2px -5px hsl(220 42.8571% 10.9804% / 0.2);
+    --shadow-md:
+        0px 8px 12px -4px hsl(220 42.8571% 10.9804% / 0.2),
+        0px 2px 4px -5px hsl(220 42.8571% 10.9804% / 0.2);
+    --shadow-lg:
+        0px 8px 12px -4px hsl(220 42.8571% 10.9804% / 0.2),
+        0px 4px 6px -5px hsl(220 42.8571% 10.9804% / 0.2);
+    --shadow-xl:
+        0px 8px 12px -4px hsl(220 42.8571% 10.9804% / 0.2),
+        0px 8px 10px -5px hsl(220 42.8571% 10.9804% / 0.2);
+    --shadow-2xl: 0px 8px 12px -4px hsl(220 42.8571% 10.9804% / 0.5);
+
+    --background: #040405;
+    --foreground: #e8e8ec;
+    --card: #0a0a0c;
+    --card-foreground: #e8e8ec;
+    --popover: #0a0a0c;
+    --popover-foreground: #e8e8ec;
+    --primary: #e8e8ec;
+    --primary-foreground: #0a0a0c;
+    --secondary: #141416;
+    --secondary-foreground: #e8e8ec;
+    --muted: #141416;
+    --muted-foreground: #7e7e88;
+    --accent: #18181b;
+    --accent-foreground: #e8e8ec;
+    --destructive: #ef4444;
+    --destructive-foreground: #e8e8ec;
+    --success: #22c55e;
+    --success-foreground: #040405;
+    --warning: #eab308;
+    --warning-foreground: #040405;
+    --border: #1c1c1f;
+    --input: #1c1c1f;
+    --ring: #e8e8ec;
+
+    --chart-1: #e8e8ec;
+    --chart-2: #b0b0b8;
+    --chart-3: #7e7e88;
+    --chart-4: #4e4e56;
+    --chart-5: #2e2e34;
+
+    --sidebar: #040405;
+    --sidebar-foreground: #b0b0b8;
+    --sidebar-primary: #e8e8ec;
+    --sidebar-primary-foreground: #0a0a0c;
+    --sidebar-accent: #141416;
+    --sidebar-accent-foreground: #e8e8ec;
+    --sidebar-border: #1c1c1f;
+    --sidebar-ring: #e8e8ec;
+}
+
+/* =============================================================================
+   TAILWIND THEME INTEGRATION
+   ============================================================================= */
+
+@theme inline {
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --shadow-2xs: var(--shadow-2xs);
+    --shadow-xs: var(--shadow-xs);
+    --shadow-sm: var(--shadow-sm);
+    --shadow: var(--shadow);
+    --shadow-md: var(--shadow-md);
+    --shadow-lg: var(--shadow-lg);
+    --shadow-xl: var(--shadow-xl);
+    --shadow-2xl: var(--shadow-2xl);
+    --tracking-tighter: -0.06em;
+    --tracking-tight: -0.035em;
+    --tracking-normal: -0.01em;
+    --tracking-wide: 0.015em;
+    --tracking-wider: 0.04em;
+    --tracking-widest: 0.09em;
+}
+
+/* =============================================================================
+   BASE STYLES
+   ============================================================================= */
+
+@layer base {
+    html,
+    body {
+        background-color: var(--background);
+        color: var(--foreground);
+        transition:
+            background-color 0.15s ease,
+            color 0.15s ease;
+    }
+
+    body {
+        font-family:
+            var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 1.6;
+        letter-spacing: var(--tracking-normal);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3 {
+        color: var(--foreground);
+        line-height: 1.2;
+    }
+
+    h1 {
+        font-weight: 700;
+        font-size: 3rem;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+    }
+
+    h2 {
+        font-weight: 600;
+        font-size: 2.25rem;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+    }
+
+    h3 {
+        font-weight: 600;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+    }
+
+    h4,
+    h5,
+    h6 {
+        color: var(--foreground);
+        line-height: 1.3;
+    }
+
+    h4 {
+        font-weight: 600;
+        font-size: 1.25rem;
+        letter-spacing: -0.015em;
+    }
+
+    h5 {
+        font-weight: 600;
+        font-size: 1.125rem;
+        letter-spacing: -0.01em;
+        line-height: 1.4;
+    }
+
+    h6 {
+        font-weight: 600;
+        font-size: 1rem;
+        letter-spacing: -0.01em;
+        line-height: 1.4;
+    }
+
+    p {
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 1.6;
+        letter-spacing: var(--tracking-normal);
+        color: var(--foreground);
+    }
+
+    p.lead,
+    .lead {
+        font-weight: 400;
+        font-size: 1.25rem;
+        line-height: 1.5;
+        letter-spacing: -0.01em;
+        color: var(--muted-foreground);
+    }
+
+    small,
+    .text-sm {
+        font-weight: 400;
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .text-xs {
+        font-weight: 400;
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    a {
+        font-weight: 500;
+        color: var(--foreground);
+        text-decoration: none;
+        transition: color 0.15s ease;
+    }
+
+    a:hover {
+        color: var(--ring);
+    }
+
+    nav a {
+        font-weight: 500;
+        font-size: 0.875rem;
+        letter-spacing: -0.01em;
+    }
+
+    button {
+        font-weight: 500;
+        font-size: 0.875rem;
+        letter-spacing: -0.01em;
+        line-height: 1.4;
+    }
+
+    input,
+    textarea,
+    select {
+        font-weight: 400;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        letter-spacing: var(--tracking-normal);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        font-weight: 400;
+        color: var(--muted-foreground);
+    }
+
+    label {
+        font-weight: 500;
+        font-size: 0.875rem;
+        letter-spacing: -0.01em;
+        color: var(--foreground);
+    }
+
+    ul,
+    ol {
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    code,
+    kbd,
+    pre,
+    samp {
+        font-family:
+            var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+            monospace;
+        font-weight: 400;
+        font-size: 0.875em;
+    }
+
+    pre {
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+
+    code:not(pre code) {
+        font-weight: 500;
+        padding: 0.125rem 0.375rem;
+        border-radius: 0.25rem;
+        background-color: var(--muted);
+    }
+
+    blockquote {
+        font-weight: 400;
+        font-size: 1.125rem;
+        font-style: italic;
+        line-height: 1.6;
+        letter-spacing: -0.01em;
+        color: var(--muted-foreground);
+        border-left: 3px solid var(--border);
+        padding-left: 1rem;
+        margin: 1.5rem 0;
+    }
+
+    table {
+        font-size: 0.875rem;
+    }
+
+    th {
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    strong,
+    b {
+        font-weight: 600;
+    }
+
+    em,
+    i {
+        font-style: italic;
+    }
+
+    *,
+    *::before,
+    *::after {
+        font-family: inherit;
+    }
+
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--muted-foreground);
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+    }
+
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    html {
+        @apply font-sans;
+    }
+}
+
+/* =============================================================================
+   COMPONENT STYLES
+   ============================================================================= */
+
+@layer components {
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background: rgba(148, 150, 156, 0.3);
+        border-radius: 3px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background: rgba(148, 150, 156, 0.5);
+    }
+
+    .scrollbar-thin {
+        scrollbar-width: thin;
+    }
+
+    .animate-fade-in {
+        animation: fadeIn 0.2s ease-out;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.3s ease-out;
+    }
+
+    .animate-scale-in {
+        animation: scaleIn 0.15s ease-out;
+    }
+
+    .gradient-dark-vertical {
+        background: linear-gradient(
+            to bottom,
+            rgba(8, 10, 12, 0) 0%,
+            rgba(8, 10, 12, 0.75) 100%
+        );
+    }
+
+    .gradient-dark-radial {
+        background: radial-gradient(
+            circle at center,
+            rgba(41, 112, 254, 0.1) 0%,
+            transparent 70%
+        );
+    }
+
+    .text-primary-dark {
+        color: #f7f7f7;
+    }
+
+    .text-secondary-dark {
+        color: #cecfd2;
+    }
+
+    .text-muted-dark {
+        color: #94969c;
+    }
+
+    .text-accent-dark {
+        color: #2970fe;
+    }
+
+    .text-destructive-dark {
+        color: #d92d20;
+    }
+
+    .text-success-dark {
+        color: #10b981;
+    }
+
+    @keyframes ripple {
+        from {
+            transform: scale(0);
+            opacity: 0.2;
+        }
+        to {
+            transform: scale(1);
+            opacity: 0;
+        }
+    }
+
+    .animate-ripple {
+        animation: ripple ease-out forwards;
+    }
+
+    @keyframes blur-fade-in {
+        from {
+            opacity: 0;
+            filter: blur(4px);
+        }
+        to {
+            opacity: 1;
+            filter: blur(0px);
+        }
+    }
+
+    @keyframes blur-fade-out {
+        from {
+            opacity: 1;
+            filter: blur(0px);
+        }
+        to {
+            opacity: 0;
+            filter: blur(4px);
+        }
+    }
+
+    .animate-blur-fade-in {
+        animation: blur-fade-in 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-blur-fade-out {
+        animation: blur-fade-out 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+}
+
+/* =============================================================================
+   ANIMATION KEYFRAMES
+   ============================================================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0px);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+@keyframes marquee-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-33.333%);
+    }
+}
+
+@keyframes marquee-right {
+    0% {
+        transform: translateX(-33.333%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+   ============================================================================= */
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.fading-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(
+        ellipse 100% 70% at 50% 0,
+        black 40%,
+        transparent 90%
+    );
+}
+
+.bg-grid-pattern {
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.1) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.1) 1px,
+            transparent 1px
+        );
+    background-size: 80px 80px;
+}
+
+.bg-gradient-radial {
+    background: radial-gradient(
+        41.88% 65.83% at 50% 34.17%,
+        #0d0d0d 17.31%,
+        #000 100%
+    );
+}
+
+@layer utilities {
+    .animate-blob {
+        animation: blob 7s infinite;
+    }
+
+    .animation-delay-2000 {
+        animation-delay: 2s;
+    }
+
+    .animation-delay-4000 {
+        animation-delay: 4s;
+    }
+
+    .animate-marquee-left {
+        animation: marquee-left 40s linear infinite;
+    }
+
+    .animate-marquee-right {
+        animation: marquee-right 40s linear infinite;
+    }
+
+    .glass {
+        background: color-mix(in srgb, var(--card) 50%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+    }
+
+    .glass-sm {
+        background: color-mix(in srgb, var(--card) 30%, transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+    }
+
+    .glass-lg {
+        background: color-mix(in srgb, var(--card) 70%, transparent);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    }
+
+    .glass-xl {
+        background: color-mix(in srgb, var(--card) 80%, transparent);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+    }
+
+    .font-mono {
+        font-family:
+            var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+            monospace;
+    }
+}
+
+/* =============================================================================
+   NOKU SCROLLBAR STYLES
+   ============================================================================= */
+
+.noku-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+}
+
+.noku-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.noku-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.noku-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+}
+
+.noku-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.noku-scrollbar::-webkit-scrollbar-thumb:active {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.noku-scrollbar::-webkit-scrollbar-corner {
+    background: transparent;
+}

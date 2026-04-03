@@ -1,0 +1,113 @@
+---
+title: "Components"
+description: "Built-in component library and custom component creation"
+---
+
+Nokuva ships with a comprehensive library of production-ready UI components that cover the most common patterns in modern interface design. Every component is theme-aware, fully accessible, and designed to work seamlessly with the AI generation engine.
+
+## Component Library
+
+Open the component library by clicking the grid icon in the left toolbar or pressing <Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>L</Kbd>. The library organizes components by category:
+
+- **Actions** — buttons, icon buttons, toggles, dropdown menus
+- **Data Display** — cards, badges, chips, avatars, tooltips
+- **Forms** — inputs, textareas, selects, checkboxes, radio groups, sliders
+- **Layout** — containers, stacks, grids, dividers, spacers
+- **Navigation** — tabs, breadcrumbs, pagination, sidebars
+- **Feedback** — alerts, progress bars, spinners, toasts, modals
+
+Drag any component from the library directly onto the canvas to create an instance. Each instance inherits the source component's structure and default props but can be customized independently through the Inspector Panel.
+
+## Design Philosophy
+
+The component library follows three guiding principles:
+
+**Composability over complexity.** Each component does one thing well and combines cleanly with others. A card doesn't handle every layout variation — instead, you compose it from a container, heading, body, and action group.
+
+**Theme-first styling.** Every visual property references design tokens from your active theme rather than hard-coded values. When you switch themes or adjust a token, every component updates automatically.
+
+**Accessibility by default.** Components ship with proper ARIA attributes, keyboard navigation support, focus management, and color contrast ratios that meet WCAG 2.1 AA standards.
+
+## Buttons
+
+Buttons are the primary interactive elements in any interface. Nokuva provides a flexible button component with multiple variants, sizes, and states.
+
+### Button Variants
+
+**Solid** — high-emphasis button with filled background for primary actions like submitting forms or confirming dialogs.
+
+<Button color="primary">Get Started</Button>
+
+**Bordered** — medium-emphasis button with transparent background and visible border for secondary actions.
+
+<Button variant="bordered" color="primary">Learn More</Button>
+
+**Flat** — low-emphasis button with no border and subtle background on hover, ideal for tertiary actions and toolbar items.
+
+<Button variant="flat" color="primary">View Details</Button>
+
+**Ghost** — minimal button with no background, best for dense interfaces like table rows or card footers.
+
+<Button variant="ghost" color="primary">Edit</Button>
+
+### Button Sizes
+
+Buttons come in four sizes to accommodate different layout contexts and touch target requirements:
+
+<Button size="sm" color="primary">Small</Button> <Button size="md" color="primary">Medium</Button> <Button size="lg" color="primary">Large</Button>
+
+### Button States
+
+Nokuva buttons handle interactive states automatically with clear visual feedback:
+
+<Button color="primary">Enabled</Button> <Button color="primary" isDisabled>Disabled</Button> <Button color="primary" isLoading>Saving</Button>
+
+Buttons follow WAI-ARIA patterns — focusable with <Kbd>Tab</Kbd>, activated with <Kbd>Enter</Kbd> or <Kbd>Space</Kbd>, and announce their state to assistive technologies.
+
+## Cards
+
+Cards are versatile containers for grouping related content. Nokuva's card system adapts to a wide range of content types, from simple text to rich media compositions.
+
+### Card Structure
+
+Every card is built from a consistent set of regions:
+
+- **Header** — title, optional subtitle, and leading icon or avatar
+- **Body** — primary content area for text, images, or nested components
+- **Footer** — actions like buttons or metadata such as timestamps and tags
+
+Each region is optional. Compose a card with just a body, or combine all three regions for a fully featured layout.
+
+### Card Variants
+
+**Bordered** — default variant with subtle border and light background that separates the card from surrounding content.
+
+**Flat** — removes border and shadow entirely, relying on background color alone to define the card boundary.
+
+**Shadow** — adds elevated shadow beneath the card to create depth and emphasis.
+
+**Interactive** — applies hover and press states to the entire card surface, turning it into a clickable region with pointer cursor and subtle lift effect.
+
+### Common Card Patterns
+
+**Media Card** — full-bleed image at the top followed by text content, perfect for blog posts or portfolio pieces.
+
+**Profile Card** — combines avatar, name, role, and action buttons in a compact layout for user directories.
+
+**Stat Card** — displays numeric values prominently with labels and trend indicators, designed for dashboards.
+
+Cards are responsive by default. When placed in grid or flex containers, they adapt their width while maintaining minimum dimensions for readability. Horizontal layouts automatically reflow to vertical stacks on narrow viewports.
+
+## Creating Custom Components
+
+Select any group of elements on the canvas and press <Kbd>Ctrl</Kbd> + <Kbd>Alt</Kbd> + <Kbd>K</Kbd> to convert the selection into a reusable component. Name the component and optionally assign it to a category in your library.
+
+Custom components support variants and props just like built-in ones. Define variants by creating named states within the component editor — for example, a button with primary, secondary, and ghost variants. Add props to expose specific values like label text, icon, or color to instance consumers.
+
+Override indicators appear as dots next to modified properties in the Inspector. Right-click any overridden property and select **Reset to Default** to restore the value from the source component.
+
+## Using Components with AI
+
+The AI generation engine is fully aware of your component library. When you describe a UI in the command bar, the AI prefers to compose from existing components rather than generating raw elements. This ensures visual consistency and makes the output immediately editable through the component system.
+
+You can also ask the AI to generate new components and add them to your library. Describe the component and its variants in your prompt, and Nokuva produces a complete component definition with structured layers, theme token bindings, and variant support ready for reuse across your project.
